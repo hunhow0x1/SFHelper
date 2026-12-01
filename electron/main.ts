@@ -12,7 +12,7 @@ import { readConsent, recordConsent, ACK_PHRASE } from "../helper/consent";
 import { importInventory, type ImportSession } from "../helper/run";
 import { recordHistory, startServer, type RunningServer } from "../src/server/server";
 import { onMoonsteelAcquired, type Pickup } from "../src/server/pickups";
-import { getSettings, onSettingsChange, type Settings } from "../src/server/settings";
+import { clockText, getSettings, onSettingsChange, type Settings } from "../src/server/settings";
 import { getInventory, type InventoryView } from "../src/server/inventory";
 import { blessedMeetingNear, COLLECTOR_TAG, dockedCollector, TimerAlarms, withAgariNames, type GameTimer } from "../src/server/timers";
 import { craftTimers, newlyReady, readyRecipes, recipeTimes, recipeVerb } from "../src/server/recipes";
@@ -23,7 +23,7 @@ import { apiPausedUntil, liftPauseAfterLogin, noteApiAccepted, noteApiRefused, p
 import { AVAKOT_VENDOR, getAvakot, nextAvakotCheck, noteAvakotAttempt, parseVendorInfo, recordAvakot, stockReset, type AvakotCheck, type AvakotOffer, type AvakotStock } from "../src/server/avakot";
 import { fetchVendorInfo } from "../helper/fetchVendor";
 import { EndpointRefusedError } from "../helper/fetchInventory";
-import { gameBeingRefused, gameLoggedInAt, gameRefusals, partyAround, gameRefusedMessage, loggedBlessed, loggedCollector, loggedGame, loggedInventorySave, loggedSession, loggedTradeOpened, logTrades, refusalDetails, type GameRefusals } from "../src/server/gameLog";
+import { gameBeingRefused, gameInWorld, gameLoggedInAt, gameRefusals, partyAround, gameRefusedMessage, loggedBlessed, loggedCollector, loggedGame, loggedInventorySave, loggedSession, loggedTradeOpened, logTrades, refusalDetails, type GameRefusals } from "../src/server/gameLog";
 import { syncPlaySession } from "../src/server/sessions";
 import { alreadyReported, recordRefusalEnd, recordRefusalStart } from "../src/server/refusalReport";
 import { pruneRequests, readRequests } from "../src/server/requestLog";
@@ -201,14 +201,16 @@ async function importFromMemory(): Promise<void> {
         log(`${label}: ${pct}%`);
         setImportStatus({ state: "scanning", message: `Reading game memory for the ${label}… ${pct}%` });
       },
+      inWorld: () => gameInWorld(),
     });
     if (result.ok) noteApiAccepted();
     if (result.code === 3 && lastImportCode !== 3) log("Waiting for Soulframe to start.");
+    const repeated = result.code === lastImportCode && result.code === 6;
     lastImportCode = result.code;
     if (result.ok) session = result.session;
     else if (result.code !== 8) session = undefined;
     const message = result.code === 8 ? pausedMessage(noteApiRefused()) : result.message;
-    if (result.code !== 3) log(result.ok ? result.message : `Inventory import skipped (${result.code}): ${result.message}`);
+    if (result.code !== 3 && !repeated) log(result.ok ? result.message : `Inventory import skipped (${result.code}): ${result.message}`);
     if (result.ok) {
       try {
         const inventory = await getInventory();
@@ -301,6 +303,7 @@ async function checkAvakot(check: AvakotCheck): Promise<void> {
   if (!s || avakotBusy || importing || apiPausedUntil()) return;
   if (await gameBeingRefused()) return;
   if (!(await gameRunning())) return;
+  if ((await gameInWorld()) === false) return;
   avakotBusy = true;
   try {
     await noteAvakotAttempt(check);
@@ -365,7 +368,7 @@ function showTab(tab: string): void {
 function notifyAvakotReset(stock: AvakotStock): void {
   if (!Notification.isSupported()) return;
   const rotating = stock.offers.filter((o) => o.expiry !== null).length;
-  const until = new Date(stock.nextChange).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  const until = clockText(stock.nextChange);
   const n = new Notification({ title: "Avakot's Gots have new stock", body: `${rotating} offers · the next change is at ${until}`, icon: ICON_PATH, silent: false });
   showNotification(n, "avakot");
   log("Avakot new stock notification.");
@@ -448,7 +451,7 @@ async function checkCollector(): Promise<void> {
   if (again || Date.now() - c.at > COLLECTOR_NOTIFY_MS || !Notification.isSupported()) return;
   const settings = await getSettings();
   if (!settings.timerNotify || !settings.timerWatch.includes(COLLECTOR_TAG)) return;
-  const until = docked.leaves ? ` · leaves ${new Date(docked.leaves).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}` : "";
+  const until = docked.leaves ? ` · leaves ${clockText(docked.leaves)}` : "";
   const n = new Notification({ title: "The Collector is descending!", body: `Hark, The Collector · ${where}${until}`, icon: ICON_PATH, silent: false });
   showNotification(n, "overview");
 }

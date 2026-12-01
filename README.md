@@ -4,7 +4,7 @@ A desktop companion for **Soulframe**, in the spirit of
 [WFHelper](https://github.com/WFHelper/WFHelper). It tracks your faction
 standing, mastery, loadouts, upgrades, recipes, crafts, cooldowns, weapon
 pickups, trades, Avakot's shop and your Wolfpup while you play, using in-game
-names throughout.
+names throughout. Each tab says when its data was last updated.
 
 Runs on **Linux** (AppImage) and **Windows** (installer).
 
@@ -19,12 +19,12 @@ Runs on **Linux** (AppImage) and **Windows** (installer).
 | **Mastery** | Your Envoy Rank, your Mastery and progress to the next rank, and the patch's maximum rank. Every weapon and Pact shows its in-game icon and its rank out of 30, with weapons grouped by their grip (Long Blade, Heavy, Bow…), from the game's own Mastery record, so a re-crafted weapon still counts. Filter by owned, mastered and type (Primary, Sidearm or Pacts). Discoveries lists every place by its in-game name and region, whether you've found it and the Memories found there, with a search and a filter by region or dungeon. |
 | **Upgrades** | Split into Tempers, Runes, Joineries, Gear and Totems tabs. Tuvalkane temper learning, with each Temper's exact numbers from the game files (per weapon type where they differ) and a sort by Origin; your Runes by weapon art with their rank (1 to 4), the Totem slot they add and their numbers at that rank; your Joineries by metal and blessing, filterable by Virtue and blessing, with how many Attunement Pips each adds on hover; your Gear, with what's equipped and the numbers the game gives (e.g. a Virtue Elixir's +10 for an hour), filterable by type (Virtue Elixirs among them) and lures by Habitat and Nature (e.g. Lake, Bottom Feeder); and your Totems with Virtue / grip / type / trigger filters. Click a Totem's rank diamonds to see its numbers at any rank. Each subtab has the game's own icon, a search and a Sort by menu (e.g. Runes by weapon, Totem slot, name, rank or copies; Joineries by metal, Virtue, blessing, name or count). |
 | **Recipes** | Everything you can brew with the Witch Verminia (Elixirs, Pup Treats and Palettes), the Chordstones Tuvalkane casts, the weapons and armour you can craft, and the Pacts Tuvalkane forges from Pact Fragments: each recipe's ingredients against what you have, what you're short of, how many of the finished item you already own, and the Dracs and time it takes. A Pact you already own, or one that's curing, is marked as such, since the game won't forge a second. Search by recipe or ingredient, and filter by type, slot, Virtue, or by what's ready to make. Star a recipe to get a desktop notification once you have everything for it. |
-| **Forge** | What you're crafting with Tuvalkane or Verminia, using the game's own words: each craft's curing time and how long is left (Ready To Claim, In Progress). Get a desktop notification when a craft is ready to claim. Temper Plans: every weapon you own, from Stock to Legendary, with its craftwork, rank and Tempers, plus the weapons you don't own yet (greyed out). Plan the 8 Temper slots a Legendary weapon holds (only Tempers that fit the weapon are offered) and see which planned Tempers are already struck, which still need striking, and which Tempers on the weapon aren't in the plan. Choose from every Temper or only the ones Tuvalkane has learned; planned Tempers you haven't learned yet are marked. Search by weapon or Temper, sort by craftwork, Tempers struck, rank, weapon type or name, and filter to owned, unowned or planned weapons. A switch removes a plan by itself once every Temper it asks for is struck. |
+| **Forge** | What you're crafting with Tuvalkane or Verminia, using the game's own words: each craft's curing time, how far along it is and how long is left (Ready To Claim, In Progress). Get a desktop notification when a craft is ready to claim. Temper Plans: every weapon you own, from Stock to Legendary, with its craftwork, rank and Tempers, plus the weapons you don't own yet (greyed out). Plan the 8 Temper slots a Legendary weapon holds (only Tempers that fit the weapon are offered) and see which planned Tempers are already struck, which still need striking, and which Tempers on the weapon aren't in the plan. Choose from every Temper or only the ones Tuvalkane has learned; planned Tempers you haven't learned yet are marked. Search by weapon or Temper, sort by craftwork, Tempers struck, rank, weapon type or name, and filter to owned, unowned or planned weapons. A switch removes a plan by itself once every Temper it asks for is struck. |
 | **Sessions** | Split into Play Sessions, Dungeon Runs and Weapons tabs. Play Sessions: each time you play, what came into your inventory, grouped as weapons, armour, Totems (each with its Virtue, grip and rank, and its effect on hover), Runes, Joineries, fragments, resources (plants, flowers, ores…) and supplies, with the XP your weapons and Pacts earned and the dungeons you ran. Totems that animals give you show up straight away, from the game's log. A search finds anything across your sessions, e.g. Quenching Acid, a Totem's Virtue or a dungeon. Trades, crafts you collect and Avakot purchases are left out. Dungeon Runs: every dungeon you enter (Rovgot Ruins, Glades of Andurin, Neath'uns…), timed from the game's log, with each dungeon's fastest and average time, filterable by dungeon and sortable by newest, fastest or slowest. Weapons: the weapons you've picked up, with their in-game pictures and times taken from the game's log, and optional desktop notifications for Moonsteel finds. Sessions, pickups and trades are kept on your computer; export them to move them to a new install. |
 | **Trades** | Your trade history, one card per trade: who you traded with, what you received and gave, with in-game icons (weapons with their craftwork and tempers, Totems with their Virtue, grip and rank), and the Scutage paid, worked out from the game's own tax table (220, 440 or 880 Dracs for each Common, Uncommon or Rare item you receive). Hover or click a Totem for its effect at the rank traded. Plus how many trades you have left today. |
 | **Avakot** | What Avakot's Gots has in stock, with prices, purchase limits, how many of each you already own and how long each item stays, plus his weekly and always-stocked wares. SFHelper checks his stock once just after it changes (currently once a day, at 00:00 UTC). Star anything he can sell to get a desktop notification when he stocks it. |
 | **Stats** | Your kills, headshots, assists and executions, deaths, revives and more; your weapons, Pacts and enemies by in-game name, with kills, headshots, assists, executions, time equipped and how often each enemy killed you, sortable by any column; and your Wolfpup: its Temperament, Energy, Training, the level trained in each skill (Guts, Speed, Endurance, Curiosity, Heart), and its food. After it runs out of Energy, the card shows when it can be summoned again, and Cooldowns lists it so you can star it for a notification. |
-| **Settings** | Your account id; a switch to hide Founder's items (the weapons and Pacts from the Founder packs) from the Mastery and Stats tabs; and the theme: a few presets or your own colours, title bar included, with a colour for each part of the window if you want (text, borders, frames, buttons, bars, scrollbar), the background glow, paper grain and card corners, and the text size and fonts. |
+| **Settings** | Your account id; a switch to hide Founder's items (the weapons and Pacts from the Founder packs) from the Mastery and Stats tabs; a 12- or 24-hour clock for every time shown, notifications included; and the theme: a few presets or your own colours, title bar included, with a colour for each part of the window if you want (text, borders, frames, buttons, bars, scrollbar), the background glow, paper grain and card corners, and the text size and fonts. |
 
 ## Screenshots
 
@@ -42,7 +42,7 @@ Runs on **Linux** (AppImage) and **Windows** (installer).
 
 - **Public profile:** combat stats come from Soulframe's public profile
   endpoint. No login is involved. SFHelper asks for it at most every 20 minutes
-  while Soulframe is running, and shows the last copy otherwise. Standing and
+  while you're logged in to a character, and shows the last copy otherwise. Standing and
   level come from the inventory, so they stay current in between.
 - **Inventory, read from the running game (desktop app, opt-in):** Soulframe
   doesn't offer the full inventory any other way, so the desktop app reads a
@@ -61,7 +61,7 @@ Runs on **Linux** (AppImage) and **Windows** (installer).
   Soulframe's server for Avakot's stock, the same request the game makes for his
   shop. It asks once just after his stock changes (the time comes with his
   stock; since the Nov 12 update that is once a day, at 00:00 UTC), and only
-  while the game is running, a minute after an inventory read so the two never
+  while you're logged in to a character, a minute after an inventory read so the two never
   go out together. If the answer comes back before his stock has changed, it
   asks once more 10 minutes later.
 - **Game log:** `EE.log` supplies the time each weapon was picked up, each
@@ -76,8 +76,9 @@ Runs on **Linux** (AppImage) and **Windows** (installer).
   SFHelper stops all requests to them, for 15 minutes at first and up to an hour.
   If the game's own requests are being refused (its log shows the 403s),
   SFHelper sends nothing until the game gets through again.
-- **Only while you play:** SFHelper sends nothing to Soulframe's servers while
-  the game isn't running.
+- **Only while you play:** SFHelper sends nothing to Soulframe's servers unless
+  you're logged in to a character: not while the game is closed, and not at its
+  login screen or main menu. The game's log says when a character is loaded.
 - **Its own records:** SFHelper keeps a record of its own requests to
   Soulframe's servers (`requests.log`, the last 30 days) and of the times the
   game was refused (`refusals.log`), both only in its data folder.

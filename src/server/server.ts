@@ -18,7 +18,7 @@ import { getUpdateStatus, requestUpdateAction } from "./updateStatus";
 import { apiPausedUntil, apiRefusedAt, noteApiAccepted, noteApiRefused, pausedMessage } from "./apiBackoff";
 import { appFile, dataDir } from "./paths";
 import { getEnemyNamer } from "./enemies";
-import { gameBeingRefused, gameRefusedMessage, loggedCollector, loggedSession } from "./gameLog";
+import { gameBeingRefused, gameInWorld, gameRefusedMessage, loggedCollector, loggedSession } from "./gameLog";
 import { recordSessionLoot, sessionView, syncPlaySession } from "./sessions";
 import { getEnvoyRank } from "./envoyRank";
 import { getRoster } from "./roster";
@@ -124,8 +124,9 @@ function withInventoryStanding(progression: ProgressionEntry[], standing: Standi
 async function loadProfile(accountId: string): Promise<ProfileResult> {
   const cached = cache.get(accountId) ?? (await loadSavedProfile(accountId));
   if (cached && Date.now() - cached.at < MIN_FETCH_INTERVAL_MS) return { snapshot: cached.snapshot, error: cached.error, waiting: false };
-  if (!(await soulframeOpen())) {
-    if (!cached) throw new Error("Soulframe isn't running, and no profile has been saved yet.");
+  // Only asked while a character is loaded (the log decides; without one, the game running).
+  if (!(await soulframeOpen()) || (await gameInWorld().catch(() => null)) === false) {
+    if (!cached) throw new Error("Log in to a character in Soulframe to load your profile.");
     return { snapshot: cached.snapshot, error: null, waiting: true };
   }
   try {

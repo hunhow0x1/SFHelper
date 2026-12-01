@@ -1,4 +1,5 @@
 import type { RequestEntry } from "./requestLog";
+import { clockText } from "./settings";
 
 const FIRST_PAUSE_MS = 15 * 60_000;
 const MAX_PAUSE_MS = 60 * 60_000;
@@ -43,6 +44,6 @@ export function restoreApiBackoff(history: Pick<RequestEntry, "at" | "status" | 
 }
 
 export function pausedMessage(until: number, status?: number): string {
-  const at = new Date(until).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const at = clockText(until);
   return `Soulframe is refusing requests from this network${status ? ` (${status})` : ""}. Pausing until ${at}.`;
 }

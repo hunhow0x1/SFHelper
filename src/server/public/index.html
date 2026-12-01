@@ -149,6 +149,9 @@
         box-shadow: 0 0 8px color-mix(in srgb, var(--accent-hi) 60%, transparent);
       }
       .panel { display: grid; gap: 28px; }
+      .fresh { min-height: 15px; margin: -23px 0 8px; text-align: right; font-size: 12.5px; line-height: 15px; color: var(--faint); font-variant-numeric: tabular-nums; }
+      .fresh b { color: var(--muted); font-weight: 600; }
+      .fresh span + span { margin-left: 20px; }
       .panel:not(.active) { content-visibility: hidden; }
       .subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: -8px; }
       .subtabs .fchip { padding: 9px 20px 9px 14px; font-size: 12px; display: inline-flex; align-items: center; gap: 9px; }
@@ -960,6 +963,7 @@
       #panel-settings > .cols.acctrow { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
       .setcol { display: grid; gap: 28px; align-content: start; }
       .settoggle { display: flex; align-items: flex-start; gap: 14px; }
+      .setclock { margin: 22px 0 0; }
       .settoggle .sw { margin-top: 1px; flex: none; }
       .settoggle .settext { display: grid; gap: 4px; min-width: 0; }
       .settoggle .settext b { font: 500 15.5px/1.2 var(--body); color: var(--text); }
@@ -1124,7 +1128,6 @@
         <span class="kpi">Level <b id="level">—</b></span>
         <span class="kpi">Played <b id="playtime">—</b></span>
         <span class="kpi">Daily reset <b id="dailyReset">—</b></span>
-        <span class="kpi upd" id="updated"></span>
       </div>
     </header>
     <div class="updbar" id="updateBar" hidden></div>
@@ -1143,6 +1146,7 @@
         <button class="tab" data-tab="stats">Stats</button>
         <button class="tab" data-tab="settings">Settings</button>
       </nav>
+      <div class="fresh" id="fresh" aria-live="off"></div>
 
       <div class="panel active" id="panel-overview">
         <div class="ov-col">
@@ -1432,6 +1436,7 @@
                 <span class="sw"></span>
                 <span class="settext"><b>Hide Founder's items</b><small>Leaves the weapons and Pacts from the Founder packs out of the Mastery and Stats tabs</small></span>
               </label>
+              <div class="tfilters setclock" id="clockChips"></div>
             </section>
           </div>
 
@@ -1478,6 +1483,10 @@
     <script>
       const $ = (id) => document.getElementById(id);
       const fmt = (n) => (typeof n === "number" ? n.toLocaleString() : "—");
+      // 12- or 24-hour clock from Settings (null follows the system), kept here too so the first paint matches.
+      let CLOCK = null;
+      try { const c = localStorage.getItem("sfhelper.clock"); if (c === "12h" || c === "24h") CLOCK = c; } catch {}
+      const hourOpts = () => (CLOCK ? { hourCycle: CLOCK === "24h" ? "h23" : "h12" } : {});
       const _sectionJson = {};
       function sectionChanged(key, val) {
         const j = JSON.stringify(val);
@@ -1497,6 +1506,8 @@
         if (!document.getElementById("panel-" + name)) return;
         document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x.dataset.tab === name));
         document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === "panel-" + name));
+        // Deferred: the saved tab is restored before the data this reads is declared.
+        setTimeout(renderFresh, 0);
       }
       document.addEventListener("click", (e) => {
         const b = e.detail && e.target.closest && e.target.closest("button");
@@ -2144,14 +2155,14 @@
         const today = new Date();
         const yest = new Date(today); yest.setDate(today.getDate() - 1);
         const same = (a, b) => a.toDateString() === b.toDateString();
-        const time = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+        const time = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", ...hourOpts() });
         const day = same(d, today) ? "Today" : same(d, yest) ? "Yesterday"
           : d.toLocaleDateString([], { month: "short", day: "numeric", ...(d.getFullYear() !== today.getFullYear() ? { year: "numeric" } : {}) });
         const approx = p.whenSource === "log" ? "" : "~";
         const how = p.whenSource === "log" ? "Picked up (from the game log)"
           : p.whenSource === "server" ? "Approximate: when the game synced it to your inventory"
           : "Approximate: when SFHelper first saw it";
-        return `<span class="pickwhen" title="${how}&#10;${d.toLocaleString()}">${approx}${day} · ${time}</span>`;
+        return `<span class="pickwhen" title="${how}&#10;${d.toLocaleString([], hourOpts())}">${approx}${day} · ${time}</span>`;
       }
       function renderPickups() {
         const when = (p) => p.when || p.at;
@@ -2409,6 +2420,45 @@
         }
       }, 30000);
 
+      // The small "Updated 7:02 PM · 3 min ago" line under the tabs, for what the open
+      // tab or subtab shows: the last inventory read for most, Avakot's last stock
+      // check, the game log for Dungeon Runs, and combat stats plus inventory for Stats.
+      let LAST_DATA = null;
+      function agoText(ms) {
+        const m = Math.round(ms / 60000);
+        if (m < 1) return "just now";
+        if (m < 60) return `${m} min ago`;
+        const h = Math.floor(m / 60);
+        if (h < 24) return `${h}h ${String(m % 60).padStart(2, "0")}m ago`;
+        const d = Math.floor(h / 24);
+        return `${d} day${d === 1 ? "" : "s"} ago`;
+      }
+      function renderFresh() {
+        const tab = (document.querySelector(".tab.active") || {}).dataset?.tab;
+        const view = tab ? (document.querySelector(`#panel-${tab} > section[data-view]:not(.offview)`) || {}).dataset?.view : null;
+        const now = Date.now();
+        const when = (ms) => `${new Date(ms).toDateString() === new Date(now).toDateString() ? "" : `${shortDate(ms)}, `}${clockTime(ms)}`;
+        const part = (label, ms, title) => (ms ? `<span title="${title}">${label} <b>${when(ms)}</b> · ${agoText(now - ms)}</span>` : "");
+        const inv = LAST_DATA && LAST_DATA.inventory ? Date.parse(LAST_DATA.inventory.updatedAt) : null;
+        const INV_TIP = "When SFHelper last read your inventory. It reads it after the game saves, while a character is loaded.";
+        let html = "";
+        if (tab === "avakot") html = part("Stock checked", AV && AV.stock ? AV.stock.fetchedAt : null, "When SFHelper last checked Avakot's stock");
+        else if (tab === "stats") {
+          html = part("Combat stats", LAST_DATA && LAST_DATA.capturedAt ? Date.parse(LAST_DATA.capturedAt) : null, "When SFHelper last loaded your public profile, where combat stats come from") +
+            part("Inventory", inv, INV_TIP);
+        } else if (tab === "pickups" && view === "runs") {
+          const p = (LAST_SESSIONS || [])[0];
+          html = !p ? ""
+            : sessionLive(p, now) ? '<span title="SFHelper reads the game\'s log as it grows while it\'s open">Updated <b>live</b> from the game\'s log</span>'
+            : part("Updated", p.end, "From the game's log, which SFHelper reads while it's open");
+        } else if (tab && tab !== "settings") html = part("Updated", inv, INV_TIP);
+        $("fresh").innerHTML = html;
+      }
+      document.addEventListener("click", (e) => {
+        if (e.target.closest && e.target.closest(".subtabs .fchip")) renderFresh();
+      });
+      setInterval(renderFresh, 30000);
+
       function tradeItemName(key) {
         if (key.includes("/Upgrades/Totems/")) return totemName(key);
         const tal = key.includes("/Skins/Totem/") ? TALISMANS[key.split("/").pop()] : null;
@@ -2506,7 +2556,7 @@
         if (deals.length) {
           return pickWhen({ when: deals[deals.length - 1].when, whenSource: "log" }).replace("Picked up (from the game log)", "From the game log");
         }
-        const span = `Between ${new Date(t.after).toLocaleString()} and ${new Date(t.at).toLocaleString()}`;
+        const span = `Between ${new Date(t.after).toLocaleString([], hourOpts())} and ${new Date(t.at).toLocaleString([], hourOpts())}`;
         return pickWhen({ at: t.at, whenSource: "import" }).replace(/title="[^"]*"/, `title="${span}"`);
       }
       function tradeTitle(t) {
@@ -2728,7 +2778,7 @@
         const h = Math.floor(m / 60);
         return h < 24 ? h + "h " + (m % 60) + "m" : Math.floor(h / 24) + "d " + (h % 24) + "h";
       }
-      const clockTime = (ms) => new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      const clockTime = (ms) => new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", ...hourOpts() });
       const shortDate = (ms) => new Date(ms).toLocaleDateString([], { month: "short", day: "numeric" });
 
       let AV_POOL = new Map();
@@ -2839,6 +2889,7 @@
           if (!r.ok) return;
           AV = await r.json();
           renderAvakot();
+          renderFresh();
           const box = $("avNotify");
           if (document.activeElement !== box) box.checked = AV.notify !== false;
           const reset = $("avResetNotify");
@@ -3961,7 +4012,8 @@
         const card = (p) => {
           const d = p.d;
           const done = p.completes <= now;
-          const total = d && d.seconds ? d.seconds * 1000 : null;
+          // The craft's own length (from when it began), or the recipe's curing time.
+          const total = p.started ? p.completes - p.started : d && d.seconds ? d.seconds * 1000 : null;
           const pct = total ? Math.max(2, Math.min(100, ((total - (p.completes - now)) / total) * 100)) : null;
           const kind = d ? d.slot || FORGE_KIND[d.kind] || "" : "";
           const npc = d && d.station ? RECIPE_NPC[d.station] : null;
@@ -3969,7 +4021,7 @@
             kind ? `<span class="avgrp">${escHtml(kind)}</span>` : "",
             npc ? `<span>${npc}</span>` : "",
             d && d.gives > 1 ? `<span>×${d.gives}</span>` : "",
-            d && d.seconds ? `<span>${escHtml(L.curingTime)} ${craftTime(d.seconds)}</span>` : "",
+            total ? `<span>${escHtml(L.curingTime)} ${craftTime(Math.round(total / 60000) * 60)}</span>` : "",
           ].join("");
           const time = done
             ? `<span class="instock">${escHtml(L.readyToClaim)}</span><span>since ${forgeWhen(p.completes)}</span>`
@@ -4168,10 +4220,35 @@
         if (!s) return;
         HIDE_FOUNDERS = s.hideFounders === true;
         $("hideFounders").checked = HIDE_FOUNDERS;
+        if (s.clock === null || s.clock === "12h" || s.clock === "24h") setClock(s.clock, false);
         renderMastery();
         renderCombat();
         renderPlans();
       })();
+      const SYSTEM_CLOCK = /h1[12]/.test(new Intl.DateTimeFormat([], { hour: "numeric" }).resolvedOptions().hourCycle || "") ? "12h" : "24h";
+      function renderClockChips() {
+        const cur = CLOCK || SYSTEM_CLOCK;
+        const sample = (c) => new Date(2026, 0, 1, 19, 9).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", hourCycle: c === "24h" ? "h23" : "h12" });
+        $("clockChips").innerHTML = `<span class="fl">Time</span><div class="wfilter">${["12h", "24h"].map((c) => `<button class="fchip${cur === c ? " active" : ""}" data-clock="${c}" title="Times show as ${sample(c)}, notifications included">${c === "12h" ? "12-hour" : "24-hour"}</button>`).join("")}</div>`;
+      }
+      // Redraws everything that shows a time of day.
+      function setClock(c, save = true) {
+        const changed = c !== CLOCK;
+        CLOCK = c;
+        try { if (c) localStorage.setItem("sfhelper.clock", c); else localStorage.removeItem("sfhelper.clock"); } catch {}
+        renderClockChips();
+        if (save) fetch("/api/settings", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ clock: c }) }).catch(() => {});
+        if (!changed) return;
+        for (const k of Object.keys(_sectionJson)) delete _sectionJson[k];
+        for (const fn of [() => LAST_DATA && render(LAST_DATA), renderAvakot, renderSessions, renderRuns, renderForge, renderPickups, renderFresh]) {
+          try { fn(); } catch {}
+        }
+      }
+      renderClockChips();
+      $("clockChips").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-clock]");
+        if (b) setClock(b.dataset.clock);
+      });
       bindSettingToggle($("hideFounders"), "hideFounders", () => {
         HIDE_FOUNDERS = $("hideFounders").checked;
         renderMastery();
@@ -4695,7 +4772,8 @@
         $("displayName").textContent = data.account.displayName || "—";
         $("level").textContent = fmt(data.level);
         $("playtime").textContent = hours(data.stats?.scalars?.TimePlayedSec);
-        $("updated").textContent = "updated " + new Date(data.capturedAt).toLocaleTimeString();
+        LAST_DATA = data;
+        renderFresh();
 
         const st = data.standingToday;
         const caps = data.dailyCaps;
@@ -4707,7 +4785,7 @@
           </div>`;
         const earned = caps ? caps.earned : st ? st.total : null;
         const exact = caps ? caps.exact : st ? st.exact : true;
-        const sinceTxt = !exact && st ? `since ${new Date(st.since).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}` : "since reset";
+        const sinceTxt = !exact && st ? `since ${new Date(st.since).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", ...hourOpts() })}` : "since reset";
         $("dailyStanding").innerHTML = (caps || st)
           ? (caps ? capTile("Daily Standing Cap", caps.remaining, caps.cap, "Standing you can still earn today from your factions") : "") +
             (caps ? capTile("Ode Daily Cap", caps.odeRemaining, caps.odeCap, "Ode Infamy you can still earn today (a separate cap)") : "") +
@@ -4766,7 +4844,7 @@
           ? ""
           : ` <span class="err" title="${imp.message.replace(/"/g, "&quot;")}">· Last import failed: ${imp.message}</span>`;
         $("invStatus").innerHTML = data.inventory
-          ? `Inventory loaded: <b>${data.inventory.itemCount}</b> items from ${data.inventory.source.split(/[\\/]/).pop()} · updated ${new Date(data.inventory.updatedAt).toLocaleString()}${impNote}`
+          ? `Inventory loaded: <b>${data.inventory.itemCount}</b> items from ${data.inventory.source.split(/[\\/]/).pop()} · updated ${new Date(data.inventory.updatedAt).toLocaleString([], hourOpts())}${impNote}`
           : impNote.replace(" · ", "");
 
         if (sectionChanged("builds", data.builds)) {
@@ -4947,7 +5025,7 @@
           render(data);
           setStatus(
             data.profileError
-              || (data.profileWaiting ? "Waiting for Soulframe · showing the last saved profile" : "Live · inventory refreshes when the game saves, stats every 20 min"),
+              || (data.profileWaiting ? "Waiting for a character to be loaded in Soulframe · showing the last saved data" : "Live · inventory refreshes when the game saves, stats every 20 min"),
             !!data.profileError,
           );
         } catch (e) {
@@ -4961,7 +5039,7 @@
         try { c = await (await fetch("/api/connection")).json(); } catch {}
         if (c && c.dataAt && c.dataAt > dictLoadedAt) void reloadData();
         const bar = $("alertBar");
-        const clock = (ms) => new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+        const clock = (ms) => new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", ...hourOpts() });
         if (c && c.gameRefused && c.gameRefused.loginRefused) {
           bar.innerHTML = `<span><b>Soulframe's servers refused your game's login</b> (last try at ${clock(c.gameRefused.last)}). The game shows this as "Incorrect email or password", but it's a block on your connection, not your password. SFHelper has paused its own requests until the game logs in.</span>`;
         } else if (c && c.gameRefused) {
@@ -5136,8 +5214,7 @@
           const data = await (await fetch("/api/account")).json();
           if (!data.accountId) { if (accountWait) showImportStatus(); return false; }
           $("accountId").value = data.accountId;
-          const via = data.source === "little-genius" ? "found via Little Genius" : "remembered";
-          setStatus("Account id " + via + " — tracking…");
+          setStatus("Account id remembered — tracking…");
           start();
           return true;
         } catch {

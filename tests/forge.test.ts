@@ -27,6 +27,14 @@ describe("crafts in progress", () => {
     expect(parseCrafting({ PendingRecipes: [{ ItemType: "/R/A", CompletionDate: at(DONE) }] }).pending).toEqual([{ id: null, recipe: "/R/A", completes: DONE }]);
   });
 
+  it("knows when a craft began from its item id, for crafts whose recipe has no curing time", () => {
+    const started = Date.parse("2026-11-25T16:09:49Z");
+    const oid = `${(started / 1000).toString(16)}becb4458760fa381`;
+    const [lilting] = parsePendingCrafts([{ ItemType: "/SF/Types/Recipes/Ingots/SteelIngotT2Blueprint", CompletionDate: at(started + 3_600_000), ItemId: { $oid: oid } }]);
+    expect(lilting).toEqual({ id: oid, recipe: "/SF/Types/Recipes/Ingots/SteelIngotT2Blueprint", completes: started + 3_600_000, started });
+    expect(parsePendingCrafts([{ ItemType: "/R/A", CompletionDate: at(started - 1000), ItemId: { $oid: oid } }])[0]!.started).toBeUndefined();
+  });
+
   it("names each craft for its Ready To Claim notification", () => {
     const defs: Record<string, CraftDef> = {
       "/R/Dagger": { name: "Witan", kind: "Weapons", slot: "Sidearm", result: "/W/Dagger", seconds: 72000, icon: null },

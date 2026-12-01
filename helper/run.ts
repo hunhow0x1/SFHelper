@@ -21,6 +21,8 @@ export interface ImportOptions {
   onLog?: ((msg: string) => void) | undefined;
   onProgress?: ((label: string, pct: number) => void) | undefined;
   session?: ImportSession | undefined;
+  // Whether a character is loaded (from the game's log); null when unknown.
+  inWorld?: (() => Promise<boolean | null>) | undefined;
 }
 
 export interface ImportSession {
@@ -92,6 +94,11 @@ export async function importInventory(opts: ImportOptions): Promise<ImportResult
   const procs = await findSoulframe();
   if (procs.length === 0) {
     return { ok: false, code: 3, message: "Soulframe is not running, or its process is not visible." };
+  }
+  // Nothing is sent to DE until the log says a character is loaded. Without a
+  // log to tell, finding the session nonce in memory decides, as before.
+  if ((await opts.inWorld?.().catch(() => null)) === false) {
+    return { ok: false, code: 6, message: "Waiting for you to log in to a character." };
   }
   log(`Found Soulframe (pid ${procs.map((p) => p.pid).join(", ")}).`);
 

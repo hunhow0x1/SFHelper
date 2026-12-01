@@ -358,7 +358,7 @@ export interface LocationDef {
 }
 
 // Which region each History place is in. The game files don't say, so this was
-// taken once from the community map (soulmap.avakot.org). Region names come from
+// taken once from a community map. Region names come from
 // the game's RegionName01..07 texts.
 const PLACE_REGIONS: Record<number, string[]> = {
   1: ["AuldPrioriLocation", "ChampionHubLocation", "CurlailTowerLocation", "FeyHubLocation", "FortCurlailCamp", "GladeEntranceCamp", "HamletCamp", "HewsVillageLocation", "LuminnsVillageLocation", "MinesCamp", "OomullLocation", "SilentRoseHubLocation", "SproutCaveLocation", "TowerCamp", "VillageCamp", "WishingWellLocation"],

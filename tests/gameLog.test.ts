@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { appendFile, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { gameRefusals, loggedAgari, loggedInventorySave, loggedMastery, loggedTradeOpened, logTrades } from "../src/server/gameLog";
+import { gameInWorld, gameRefusals, loggedAgari, loggedInventorySave, loggedMastery, loggedTradeOpened, logTrades } from "../src/server/gameLog";
 
 const HEADER = "0.043 Sys [Diag]: Current time: Sat Oct 31 13:00:03 2026 [UTC: Sat Oct 31 17:00:03 2026]\n";
 const START = Date.UTC(2026, 9, 31, 17, 0, 3);
@@ -76,5 +76,20 @@ describe("reading the game log as it grows", () => {
     expect(await loggedInventorySave(log)).toBe(START + 449_662);
     await appendFile(log, "449.798 Sys [Info]: SyncInventoryFromDB\n");
     expect(await loggedInventorySave(log)).toBe(START + 449_798);
+  });
+
+  it("knows when a character is loaded: after login or a level entry, not at the menu, after a disconnect or a shutdown", async () => {
+    const log = join(await mkdtemp(join(tmpdir(), "sfh-log-")), "EE.log");
+    const step = async (line: string) => {
+      await appendFile(log, `${line}\n`);
+      return gameInWorld(log);
+    };
+    await writeFile(log, HEADER);
+    expect(await step("21.635 Script [Info]: MainMenu.lua: MainMenu::SetCurrentState(0)")).toBe(false);
+    expect(await step("32.886 Script [Info]: MainMenu.lua: MainMenu::LoginDone result=true")).toBe(true);
+    expect(await step("33.513 Script [Info]: MainMenu.lua: MainMenu::SetCurrentState(5)")).toBe(true);
+    expect(await step("900.000 Game [Info]: ClientImpl::Disconnect")).toBe(false);
+    expect(await step("905.000 Script [Info]: ProcLevelSetup.lua: STATS ENTER_LEVEL /SF/Levels/Procs/MidrathProc")).toBe(true);
+    expect(await step("2154.859 Sys [Info]: Main Shutdown Initiated.")).toBe(false);
   });
 });

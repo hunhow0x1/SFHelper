@@ -1,6 +1,7 @@
 import { homedir } from "node:os";
 import { recordConsent, CONSENT_NOTICE } from "./consent";
 import { importInventory, defaultPaths } from "./run";
+import { gameInWorld } from "../src/server/gameLog";
 
 interface Args {
   account?: string;
@@ -40,6 +41,7 @@ async function main(): Promise<number> {
     consentPath,
     onLog: (m) => console.error(m),
     onProgress: (label, pct) => process.stderr.write(`\r  ${label}: ${pct}%   ${pct >= 100 ? "\n" : ""}`),
+    inWorld: () => gameInWorld(),
   });
 
   if (result.ok) {

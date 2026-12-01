@@ -21,6 +21,17 @@ export interface Settings {
   temperPlans: Record<string, (string | null)[]>;
   temperPlanAutoRemove: boolean;
   theme: Theme | null;
+  // 12- or 24-hour clock; null follows the system's own format.
+  clock: Clock;
+}
+
+export type Clock = "12h" | "24h" | null;
+const clockOf = (v: unknown): Clock | undefined => (v === "12h" || v === "24h" || v === null ? v : undefined);
+let clockPref: Clock = null;
+
+// A time of day ("7:09 PM" or "19:09") in the clock the settings ask for.
+export function clockText(ms: number): string {
+  return new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", ...(clockPref ? { hourCycle: clockPref === "24h" ? "h23" : "h12" } : {}) });
 }
 
 export const TEMPER_PLAN_SLOTS = 8;
@@ -66,6 +77,7 @@ const DEFAULTS: Settings = {
   hideFounders: false,
   temperPlans: {},
   temperPlanAutoRemove: false,
+  clock: null,
   theme: null,
 };
 
@@ -154,6 +166,7 @@ export async function getSettings(): Promise<Settings> {
       temperPlans: temperPlans(s.temperPlans) ?? {},
       temperPlanAutoRemove: typeof s.temperPlanAutoRemove === "boolean" ? s.temperPlanAutoRemove : DEFAULTS.temperPlanAutoRemove,
       theme: theme(s.theme),
+      clock: (clockPref = clockOf(s.clock) ?? null),
     };
   } catch {
     return { ...DEFAULTS, avakotWatch: [], timerWatch: [], recipeWatch: [], temperPlans: {} };
@@ -182,6 +195,8 @@ export function updateSettings(patch: Record<string, unknown>): Promise<Settings
     if (recipeWatch) s.recipeWatch = recipeWatch;
     const plans = temperPlans(patch.temperPlans);
     if (plans) s.temperPlans = plans;
+    const clock = clockOf(patch.clock);
+    if (clock !== undefined) s.clock = clockPref = clock;
     if (patch.theme === null) s.theme = null;
     else if (patch.theme !== undefined) s.theme = theme(patch.theme) ?? s.theme;
     await writeFileAtomic(settingsPath(), `${JSON.stringify(s, null, 2)}\n`);

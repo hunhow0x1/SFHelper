@@ -24,7 +24,7 @@ describe("repeat imports reuse the session nonce", () => {
   let dir: string;
   let fetchCalls: string[];
 
-  async function run(session: { pid: number; accountId: string; nonce: string } | undefined, body: string) {
+  async function run(session: { pid: number; accountId: string; nonce: string } | undefined, body: string, inWorld?: boolean | null) {
     vi.stubGlobal("fetch", async (url: string) => (fetchCalls.push(url), new Response(body, { status: 200 })));
     const logs: string[] = [];
     const result = await importInventory({
@@ -33,6 +33,7 @@ describe("repeat imports reuse the session nonce", () => {
       consentPath: join(dir, "consent.json"),
       session,
       onLog: (m) => logs.push(m),
+      inWorld: inWorld === undefined ? undefined : async () => inWorld,
     });
     return { result, logs };
   }
@@ -62,6 +63,16 @@ describe("repeat imports reuse the session nonce", () => {
     expect(logs.some((l) => /scanning memory again/.test(l))).toBe(true);
     expect(ReadOnlyMemory.open).toHaveBeenCalledWith(4242);
     expect(result.code).toBe(4);
+  });
+
+  it("sends nothing while no character is loaded, and goes ahead once one is or when there's no log to tell", async () => {
+    const out = await run({ pid: 4242, accountId: ACCOUNT, nonce: "123456789" }, '{"Inventory":1}', false);
+    expect(out.result).toMatchObject({ ok: false, code: 6 });
+    expect(fetchCalls).toHaveLength(0);
+    expect(ReadOnlyMemory.open).not.toHaveBeenCalled();
+    expect((await run({ pid: 4242, accountId: ACCOUNT, nonce: "123456789" }, '{"Inventory":1}', true)).result.ok).toBe(true);
+    expect((await run({ pid: 4242, accountId: ACCOUNT, nonce: "123456789" }, '{"Inventory":1}', null)).result.ok).toBe(true);
+    expect(fetchCalls).toHaveLength(2);
   });
 
   it("doesn't try a nonce from a previous game process", async () => {

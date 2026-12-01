@@ -273,6 +273,7 @@ interface Scan {
   };
   mastery: { other: number | null; items: number | null };
   play: { lastAt: number | null; ended: boolean; runs: LoggedRun[]; me: string | null; totems: LoggedTotem[] };
+  world: { inAt: number | null; outAt: number | null };
   inventory: { savedAt: number | null };
   trades: { out: LoggedTrade[]; collecting: string[] | null; confirm: Omit<LoggedTrade, "at"> | null; invitedBy: string | null; openedAt: number | null };
   events: { acquired: Map<string, number[]>; owner: Map<string, number[]>; lastOwner: { t: number; leaf: string } | null };
@@ -295,6 +296,7 @@ function newScan(path: string, head: string): Scan {
     agari: { spawned: {}, spot: null, since: 0, agent: null, agentAt: null, agentSince: 0, location: null, dungeon: null },
     mastery: { other: null, items: null },
     play: { lastAt: null, ended: false, runs: [], me: null, totems: [] },
+    world: { inAt: null, outAt: null },
     inventory: { savedAt: null },
     trades: { out: [], collecting: null, confirm: null, invitedBy: null, openedAt: null },
     events: { acquired: new Map(), owner: new Map(), lastOwner: null },
@@ -361,6 +363,23 @@ function feedMastery(x: Scan["mastery"], line: string): void {
   }
   const it = ITEM_XP_RE.exec(line);
   if (it && Number(it[1]) > 0) x.items = Number(it[1]);
+}
+
+// Whether a character is loaded: a login or any level entry puts the player in
+// the world; dropping the online session, the main menu's first state (the login
+// screen) or shutting down takes them out. A level entry after a disconnect (a
+// squad or instance change) puts them back.
+const WORLD_IN_RE = /MainMenu::LoginDone result=true|STATS ENTER_LEVEL /;
+const WORLD_OUT_RE = /ClientImpl::Disconnect|MainMenu::SetCurrentState\(0\)|MainMenu::LoginDone result=false|Main Shutdown Initiated/;
+
+function feedWorld(w: Scan["world"], line: string, start: number): void {
+  const inside = WORLD_IN_RE.test(line);
+  if (!inside && !WORLD_OUT_RE.test(line)) return;
+  const t = TIME_RE.exec(line);
+  if (!t) return;
+  const at = start + Math.round(Number(t[1]) * 1000);
+  if (inside) w.inAt = at;
+  else w.outAt = at;
 }
 
 function feedPlay(p: Scan["play"], line: string, start: number): void {
@@ -603,6 +622,7 @@ function feed(s: Scan, line: string): void {
   feedBlessed(s.blessed, line, s.start);
   feedParty(s.party, line, s.start);
   feedPlay(s.play, line, s.start);
+  feedWorld(s.world, line, s.start);
 }
 
 let scan: Scan | null = null;
@@ -760,6 +780,15 @@ export async function loggedMastery(path?: string): Promise<LoggedMastery | null
 // The game run this log belongs to: when it started, when it last wrote a line,
 // whether it has shut down, the dungeons entered so far, when the game last
 // saved the inventory and the Totems animals gave the player.
+// Whether the player has a character loaded in the current game run: true or
+// false from the game's log, null when there is no log to tell.
+export async function gameInWorld(path?: string): Promise<boolean | null> {
+  const s = await currentScan(path);
+  if (!s || s.start === null) return null;
+  const { inAt, outAt } = s.world;
+  return inAt !== null && (outAt === null || inAt >= outAt);
+}
+
 export async function loggedSession(path?: string): Promise<LoggedSession | null> {
   const s = await currentScan(path);
   if (!s || s.start === null) return null;

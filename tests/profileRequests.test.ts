@@ -6,13 +6,14 @@ import { startServer, type RunningServer } from "../src/server/server";
 import { getSettings } from "../src/server/settings";
 import { snapshotFromProfile } from "../src/account/providers/profilePayload";
 
-const game = vi.hoisted(() => ({ open: false }));
+const game = vi.hoisted(() => ({ open: false, inWorld: true as boolean | null }));
 vi.mock("../helper/processFinder", () => ({
   findSoulframe: async () => (game.open ? [{ pid: 4242, matchedOn: "comm" }] : []),
 }));
 vi.mock("../src/server/gameLog", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../src/server/gameLog")>()),
   gameBeingRefused: async () => null,
+  gameInWorld: async () => game.inWorld,
 }));
 
 const ACCOUNT = "0123456789abcdef01234567";
@@ -49,6 +50,7 @@ describe("profile requests", () => {
     process.env.SFHELPER_HOME = await mkdtemp(join(tmpdir(), "sfh-profile-"));
     outside = [];
     game.open = false;
+    game.inWorld = true;
   });
 
   it("asks for nothing while Soulframe is closed, and shows the saved profile", async () => {
@@ -56,7 +58,16 @@ describe("profile requests", () => {
     await saveProfile(account);
     expect(await json(`/api/profile?accountId=${account}`)).toMatchObject({ profileWaiting: true, profileError: null });
     const res = await get(`/api/profile?accountId=${"2123456789abcdef01234567"}`);
-    expect(((await res.json()) as { error: string }).error).toMatch(/^Soulframe isn't running/);
+    expect(((await res.json()) as { error: string }).error).toMatch(/^Log in to a character/);
+    expect(outside).toEqual([]);
+  });
+
+  it("asks for nothing while the game is open but no character is loaded", async () => {
+    game.open = true;
+    game.inWorld = false;
+    const account = "5123456789abcdef01234567";
+    await saveProfile(account);
+    expect(await json(`/api/profile?accountId=${account}`)).toMatchObject({ profileWaiting: true, profileError: null });
     expect(outside).toEqual([]);
   });
 

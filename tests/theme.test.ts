@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { getSettings, onSettingsChange, updateSettings, type Settings } from "../src/server/settings";
+import { clockText, getSettings, onSettingsChange, updateSettings, type Settings } from "../src/server/settings";
 
 const MOONLIT = {
   preset: "moonlit",
@@ -79,5 +79,28 @@ describe("theme parts, effects and text", () => {
     expect(t.parts).toBeUndefined();
     expect(t.effects).toEqual({ glow: 0.5, grain: true, brackets: false });
     expect(t.text).toEqual({ size: 1, headings: "display", body: "system" });
+  });
+});
+
+describe("the time format setting", () => {
+  let home: string | undefined;
+  beforeAll(async () => {
+    home = process.env.SFHELPER_HOME;
+    process.env.SFHELPER_HOME = await mkdtemp(join(tmpdir(), "sfh-clock-"));
+  });
+  afterAll(() => {
+    if (home === undefined) delete process.env.SFHELPER_HOME;
+    else process.env.SFHELPER_HOME = home;
+  });
+
+  it("follows the system until set, then shows times in a 12- or 24-hour clock", async () => {
+    const evening = new Date(2026, 11, 1, 19, 9).getTime();
+    expect((await getSettings()).clock).toBeNull();
+    expect((await updateSettings({ clock: "24h" })).clock).toBe("24h");
+    expect(clockText(evening)).toBe(new Date(evening).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", hourCycle: "h23" }));
+    expect((await updateSettings({ clock: "noon" })).clock).toBe("24h");
+    expect((await updateSettings({ clock: "12h" })).clock).toBe("12h");
+    expect(clockText(evening)).toMatch(/7:09/);
+    expect((await updateSettings({ clock: null })).clock).toBeNull();
   });
 });

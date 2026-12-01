@@ -17,6 +17,18 @@ export interface PendingCraft {
   id: string | null;
   recipe: string;
   completes: number;
+  // When the craft began: DE's item ids start with their creation time, and a
+  // craft's entry is created the moment it's started.
+  started?: number;
+}
+
+const OID_RE = /^[0-9a-f]{24}$/i;
+const MAX_CURING_MS = 30 * 24 * 3600_000;
+
+function startedAt(id: string | null, completes: number): number | null {
+  if (!id || !OID_RE.test(id)) return null;
+  const at = parseInt(id.slice(0, 8), 16) * 1000;
+  return at < completes && completes - at <= MAX_CURING_MS ? at : null;
 }
 
 type Entry = { ItemType?: unknown; ItemCount?: unknown; Rank?: unknown };
@@ -70,8 +82,10 @@ export function parsePendingCrafts(list: unknown): PendingCraft[] {
     const raw = (e.CompletionDate as { $date?: { $numberLong?: unknown } } | undefined)?.$date?.$numberLong;
     const completes = typeof raw === "string" || typeof raw === "number" ? Number(raw) : NaN;
     if (!Number.isFinite(completes) || completes <= 0) continue;
-    const id = (e.ItemId as { $oid?: unknown } | undefined)?.$oid;
-    out.push({ id: typeof id === "string" ? id : null, recipe: e.ItemType, completes });
+    const oid = (e.ItemId as { $oid?: unknown } | undefined)?.$oid;
+    const id = typeof oid === "string" ? oid : null;
+    const started = startedAt(id, completes);
+    out.push({ id, recipe: e.ItemType, completes, ...(started ? { started } : {}) });
   }
   return out.sort((a, b) => a.completes - b.completes);
 }
