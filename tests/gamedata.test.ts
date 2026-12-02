@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { zstdCompressSync } from "node:zlib";
 import { findCacheDir, findRootEntry, hostPath, readEntry, tocIndex } from "../src/gamedata/cache";
 import { readLanguages } from "../src/gamedata/formats";
-import { buildArmour, buildArsenal, buildEnemies, aspectManifests, buildNames, buildPactArtTexts, buildPactArtValues, buildTalismans, buildTempers, buildTotemData, buildUpgrades, buildFactionRanks, runeTemplateValues, itemIconPaths, withRetired, gamePatch } from "../src/gamedata/builders";
+import { buildArmour, buildArsenal, craftDamage, buildEnemies, aspectManifests, buildNames, buildPactArtTexts, buildPactArtValues, buildTalismans, buildTempers, buildTotemData, buildUpgrades, buildFactionRanks, runeTemplateValues, itemIconPaths, withRetired, gamePatch } from "../src/gamedata/builders";
 import { locValues, parseChunk, parseLocScript } from "../src/gamedata/luau";
 import { decodeBC3, encodePng, mipChain, textureImage } from "../src/gamedata/textures";
 import { loggedGame } from "../src/server/gameLog";
@@ -277,6 +277,55 @@ describe("weapons, Pacts and gear straight from the game files", () => {
     ];
     const tree = new Map<string, string | null>([[bow, "/SF/Weapons/Ranged/RangedRareMidMeleeWeapon"], ["/SF/Weapons/Ranged/RangedRareMidMeleeWeapon", "/SF/Types/Game/SFRangedMeleeWeapon"]]);
     expect(buildArsenal({ ...dict, "/L/Avex": "Avex", "/L/BowSkill": "Bow" }, texts, tree).weapons[bow]).toMatchObject({ name: "Avex", grip: "Bow" });
+  });
+
+  const upgrade = (type: string, value: number) =>
+    `{\nUpgradeType=${type}\nOperationType=ADD_BASE\nValue=${value}\nDamageType=DT_ANY\nAutoType=1\nValidType=""\nValidPostures={}\n}`;
+  const quality = (damage: number) =>
+    `QualityUpgrades={\n${["MILITARY", "OFFICER", "NOBLE", "MASTERWORK", "LEGENDARY"].map((s) => `${s}={\n${upgrade("WEAPON_MELEE_DAMAGE", damage)},\n${upgrade("WEAPON_STABILITY_DAMAGE", 9)}\n}`).join("\n")}\n}\nHolsterCategory=MELEE`;
+
+  it("adds up the Damage each Craftwork above Stock gives", () => {
+    expect(craftDamage(`LevelUpgrades={\n${upgrade("WEAPON_MELEE_DAMAGE", 6)}\n}\n${quality(4)}`)).toEqual([4, 8, 12, 16, 20]);
+    expect(craftDamage("QualityUpgrades={\nMILITARY={}\nOFFICER={}\nNOBLE={}\nMASTERWORK={}\nLEGENDARY={}\n}")).toEqual([0, 0, 0, 0, 0]);
+    expect(craftDamage("LevelUpgrades={\n}")).toBeNull();
+  });
+
+  it("gives each weapon the Craftwork Damage of its own record or the base type it comes from", () => {
+    const melee = "/SF/Weapons/Melee/";
+    const dagger = `${melee}OneHand/Dagger/DaggerMeleeWeapon`;
+    const dual = `${melee}OneHand/Dual/DualSwordsMeleeWeapon`;
+    const board = `${melee}OneHand/Board/SwordAndBoardMeleeWeapon`;
+    const tree = new Map<string, string | null>([
+      ["/SF/Types/Game/SFMeleeWeapon", null],
+      [`${melee}TwoHandMeleeWeapon`, "/SF/Types/Game/SFMeleeWeapon"],
+      [`${melee}OneHandMeleeWeapon`, "/SF/Types/Game/SFMeleeWeapon"],
+      [`${melee}TwoHandPairedMeleeWeapon`, `${melee}TwoHandMeleeWeapon`],
+      [`${melee}TwoHandPolearmMeleeWeapon`, `${melee}TwoHandMeleeWeapon`],
+      [dagger, `${melee}OneHandMeleeWeapon`],
+      [dual, `${melee}TwoHandPairedMeleeWeapon`],
+      [board, `${melee}TwoHandPairedMeleeWeapon`],
+    ]);
+    const bases = [
+      item({ ProductCategory: "Melee", LocalizeTag: "/Lotus/Language/Items/MeleeCategoryName" }) + `\n${quality(4)}`,
+      "AnimWeaponType=WEAPONTYPE_NORMAL",
+      "AnimWeaponType=WEAPONTYPE_NORMAL",
+      `SkillTree=/SF/Upgrades/Techniques/SwordSkillTree\n${quality(2)}`,
+      "SkillTree=/SF/Upgrades/Techniques/PolearmSkillTree",
+      "Upgrades={\n}",
+    ];
+    const weapons = [
+      item({ ProductCategory: "Melee", LocalizeTag: "/L/Dagger", Icon: "/I/Dagger.png", TypeName: dagger }),
+      item({ ProductCategory: "Melee", LocalizeTag: "/L/Dual", Icon: "/I/Dual.png", TypeName: dual }),
+      item({ ProductCategory: "Melee", LocalizeTag: "/L/Board", Icon: "/I/Board.png", TypeName: board }),
+      item({ LocalizeTag: "/L/Board", Icon: "/I/Board.png" }) + `\n${quality(4)}`,
+    ];
+    const names = { "/L/Dagger": "Dagger", "/L/Dual": "Dual Swords", "/L/Board": "Sword and Board" };
+    const craft = (texts: string[]) => Object.fromEntries(Object.values(buildArsenal(names, texts, tree).weapons).map((w) => [w.name, w.craftDamage ?? null]));
+    expect(craft([...weapons, ...bases])).toEqual({ Dagger: [4, 8, 12, 16, 20], "Dual Swords": [2, 4, 6, 8, 10], "Sword and Board": [4, 8, 12, 16, 20] });
+
+    const unaligned = bases.filter((t) => !t.startsWith("AnimWeaponType"));
+    expect(craft([...weapons, ...unaligned])).toEqual({ Dagger: null, "Dual Swords": null, "Sword and Board": [4, 8, 12, 16, 20] });
+    expect(craft(weapons)).toEqual({ Dagger: null, "Dual Swords": null, "Sword and Board": [4, 8, 12, 16, 20] });
   });
 
   it("reads the patch from the game's update title", () => {

@@ -26,6 +26,21 @@ describe("the Mastery roster", () => {
     expect(Object.keys(roster.pacts)).toEqual(["Ode Shrike", "Ode Tempest"]);
   });
 
+  it("passes on the Damage each Craftwork adds, when the game data has it", () => {
+    const roster = buildRoster({
+      weapons: {
+        a: { ...game("Farilwyd", "Primary", "Polearm"), craftDamage: [4, 8, 12, 16, 20] },
+        b: { ...game("Unsula", "Primary", "Short Blade"), craftDamage: [2, 4, 6, 8, 10] },
+        c: { ...game("Broken", "Primary", "Heavy"), craftDamage: [4, 8] },
+      },
+    });
+    expect(roster.weapons).toEqual({
+      Broken: { class: "Heavy", slot: "Primary" },
+      Farilwyd: { class: "Polearm", slot: "Primary", craftDamage: [4, 8, 12, 16, 20] },
+      Unsula: { class: "Short Blade", slot: "Primary", craftDamage: [2, 4, 6, 8, 10] },
+    });
+  });
+
   it("is empty without game data", () => {
     expect(buildRoster(null)).toEqual({ weapons: {}, pacts: {} });
   });

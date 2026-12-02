@@ -273,7 +273,7 @@ interface Scan {
   };
   mastery: { other: number | null; items: number | null };
   play: { lastAt: number | null; ended: boolean; runs: LoggedRun[]; me: string | null; totems: LoggedTotem[] };
-  world: { inAt: number | null; outAt: number | null };
+  world: { inAt: number | null; outAt: number | null; away: boolean };
   inventory: { savedAt: number | null };
   trades: { out: LoggedTrade[]; collecting: string[] | null; confirm: Omit<LoggedTrade, "at"> | null; invitedBy: string | null; openedAt: number | null };
   events: { acquired: Map<string, number[]>; owner: Map<string, number[]>; lastOwner: { t: number; leaf: string } | null };
@@ -296,7 +296,7 @@ function newScan(path: string, head: string): Scan {
     agari: { spawned: {}, spot: null, since: 0, agent: null, agentAt: null, agentSince: 0, location: null, dungeon: null },
     mastery: { other: null, items: null },
     play: { lastAt: null, ended: false, runs: [], me: null, totems: [] },
-    world: { inAt: null, outAt: null },
+    world: { inAt: null, outAt: null, away: false },
     inventory: { savedAt: null },
     trades: { out: [], collecting: null, confirm: null, invitedBy: null, openedAt: null },
     events: { acquired: new Map(), owner: new Map(), lastOwner: null },
@@ -308,7 +308,7 @@ function learnAgari(a: Scan["agari"], spot: string, agent: string): void {
   else a.spawned[spot] = agent;
 }
 
-function feedAgari(a: Scan["agari"], line: string): void {
+function feedAgari(a: Scan["agari"], line: string, away: boolean): void {
   const created = line.includes("OnAgentCreated") ? AGENT_RE.exec(line) : null;
   if (created) {
     a.agent = created[1]!;
@@ -330,6 +330,8 @@ function feedAgari(a: Scan["agari"], line: string): void {
   } else if (line.includes("STATS ENTER_LEVEL ")) {
     const m = ENTER_LEVEL_RE.exec(line);
     a.dungeon = m?.[2] ? m[1]! : null;
+  } else if (away) {
+    return;
   } else if (line.includes("Created agent at")) {
     const m = a.agent && a.agentAt === TIME_RE.exec(line)?.[1] ? AGARI_CREATED_RE.exec(line) : null;
     if (m) learnAgari(a, m[1]!, a.agent!);
@@ -380,6 +382,24 @@ function feedWorld(w: Scan["world"], line: string, start: number): void {
   const at = start + Math.round(Number(t[1]) * 1000);
   if (inside) w.inAt = at;
   else w.outAt = at;
+}
+
+// Soulframe runs your own world on your own computer: the game connects to
+// localhost for it, and to the host's address when you join someone else's
+// world. Agari, the Collector and Blessed Meetings seen there belong to the
+// host's world, not yours, so they're left out until you're back in your own.
+// Moving to another world also drops what was going on in the last one.
+const CONNECT_RE = /Client::Connect - (\S+)/;
+const OWN_SERVER_RE = /^(?:localhost|127\.0\.0\.1|\[::1\]):\d+$/;
+
+function feedConnect(s: Scan, line: string): void {
+  if (!line.includes("Client::Connect - ")) return;
+  const server = CONNECT_RE.exec(line)?.[1];
+  if (!server) return;
+  s.world.away = !OWN_SERVER_RE.test(server);
+  s.collector = null;
+  s.blessed = { last: null, failedAt: null };
+  s.agari.spot = null;
 }
 
 function feedPlay(p: Scan["play"], line: string, start: number): void {
@@ -606,7 +626,8 @@ function feedParty(p: Scan["party"], line: string, start: number): void {
 function feed(s: Scan, line: string): void {
   if (s.game.cacheDir === null) feedGame(s.game, line);
   if (line.includes("public address ")) s.game.publicAddress = PUBLIC_ADDRESS_RE.exec(line)?.[1] ?? s.game.publicAddress;
-  feedAgari(s.agari, line);
+  feedConnect(s, line);
+  feedAgari(s.agari, line, s.world.away);
   feedMastery(s.mastery, line);
   if (s.start === null) {
     const h = START_RE.exec(line);
@@ -618,8 +639,10 @@ function feed(s: Scan, line: string): void {
   feedTrades(s.trades, line, s.start);
   feedInventorySaves(s.inventory, line, s.start);
   feedEvents(s.events, line, s.start);
-  feedCollector(s, line, s.start);
-  feedBlessed(s.blessed, line, s.start);
+  if (!s.world.away) {
+    feedCollector(s, line, s.start);
+    feedBlessed(s.blessed, line, s.start);
+  }
   feedParty(s.party, line, s.start);
   feedPlay(s.play, line, s.start);
   feedWorld(s.world, line, s.start);

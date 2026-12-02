@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { appendFile, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { gameInWorld, gameRefusals, loggedAgari, loggedInventorySave, loggedMastery, loggedTradeOpened, logTrades } from "../src/server/gameLog";
+import { gameInWorld, gameRefusals, loggedAgari, loggedBlessed, loggedCollector, loggedInventorySave, loggedMastery, loggedTradeOpened, logTrades } from "../src/server/gameLog";
 
 const HEADER = "0.043 Sys [Diag]: Current time: Sat Oct 31 13:00:03 2026 [UTC: Sat Oct 31 17:00:03 2026]\n";
 const START = Date.UTC(2026, 9, 31, 17, 0, 3);
@@ -91,5 +91,34 @@ describe("reading the game log as it grows", () => {
     expect(await step("900.000 Game [Info]: ClientImpl::Disconnect")).toBe(false);
     expect(await step("905.000 Script [Info]: ProcLevelSetup.lua: STATS ENTER_LEVEL /SF/Levels/Procs/MidrathProc")).toBe(true);
     expect(await step("2154.859 Sys [Info]: Main Shutdown Initiated.")).toBe(false);
+  });
+
+  it("leaves out Agari, the Collector and Blessed Meetings in someone else's world", async () => {
+    const agari = (t: number, spot: string, agent: string) => [
+      `${t}.000 Script [Info]: SubBossEncounter.lua: [CombatEncounterHint0-${spot}] Spawning sub-boss`,
+      `${t}.001 AI [Info]: OnAgentCreated /Npc/${agent}12 Live 24`,
+    ];
+    const collector = (t: number) => `${t}.000 AI [Info]: ENCMGR: PrimeMissionOnHint [/Layer0/Layer181/CollectorEncounterHint18] at pos [(880.326, -54.9589, -28.7015, 0)] missionTag MT_COLLECTOR`;
+    const blessed = (t: number) => `${t}.000 AI [Info]: ENCMGR: Encounter /SF/Types/Game/Encounters/Ambient/Dynamic/DynamicGodsAndGhostEncounter started at /DynamicRandomEncounterHint2485 at pos [(673.222, -71.3, -731.801, 0)]`;
+    const write = async (lines: string[]) => {
+      const log = join(await mkdtemp(join(tmpdir(), "sfh-log-")), "EE.log");
+      await writeFile(log, `${HEADER}${lines.join("\n")}\n`);
+      return log;
+    };
+
+    const own = ["7.206 Sys [Info]: Client::Connect - localhost:4960", ...agari(100, "StoneHengeA", "RangedHunterBowSubBossAgent")];
+    const away = ["3901.212 Sys [Info]: Client::Connect - 203.0.113.7:4960", ...agari(3920, "PSStoneMockery", "StoneMockerySubBossAgent"), collector(3930), blessed(3940)];
+    const visiting = await write([...own, ...away]);
+    expect(await loggedAgari(visiting)).toEqual({ StoneHengeA: "RangedHunterBowSubBossAgent" });
+    expect(await loggedCollector(visiting)).toBeNull();
+    expect(await loggedBlessed(visiting)).toBeNull();
+
+    const leftOwn = await write([...own, collector(200), blessed(210), ...away]);
+    expect(await loggedCollector(leftOwn)).toBeNull();
+    expect(await loggedBlessed(leftOwn)).toBeNull();
+
+    const back = await write([...own, ...away, "3974.835 Sys [Info]: Client::Connect - localhost:4960", collector(4000), blessed(4010)]);
+    expect(await loggedCollector(back)).toMatchObject({ at: START + 4_000_000, started: null, ended: null });
+    expect(await loggedBlessed(back)).toMatchObject({ at: START + 4_010_000, ended: null });
   });
 });

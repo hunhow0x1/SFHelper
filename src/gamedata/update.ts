@@ -223,7 +223,7 @@ export async function updateGameData(o: UpdateOptions): Promise<UpdateResult> {
   });
 
   await step("arsenal.json", async () => {
-    const arsenal = buildArsenal(dict, unique, tree);
+    const arsenal = buildArsenal(dict, texts, tree);
     const size = (a: Partial<ArsenalData> | null) => Object.keys(a?.weapons ?? {}).length + Object.keys(a?.pacts ?? {}).length;
     enough("weapons and Pacts", size(arsenal), size(await previous<Partial<ArsenalData>>("arsenal.json")));
     await put("arsenal.json", `${JSON.stringify(arsenal, null, 2)}\n`);

@@ -745,6 +745,8 @@ export interface ArsenalWeapon {
   style: string | null;
   damage: string | null;
   grip: string | null;
+  // Damage Craftwork adds in all, Military to Legendary.
+  craftDamage?: number[];
 }
 
 export interface ArsenalData {
@@ -767,9 +769,79 @@ const BASE_SKILL_TREES: Record<string, string> = {
   "/SF/Weapons/Melee/TwoHandPolearmMeleeWeapon": "/SF/Upgrades/Techniques/PolearmSkillTree",
 };
 
+// Each Craftwork above Stock adds base Damage: one block per Craftwork in the
+// type's QualityUpgrades, and a weapon gets the blocks up to its own Craftwork.
+const CRAFT_STEPS = ["MILITARY", "OFFICER", "NOBLE", "MASTERWORK", "LEGENDARY"] as const;
+const CRAFT_DAMAGE_RE = /^UpgradeType=WEAPON_MELEE_DAMAGE\nOperationType=ADD_BASE\nValue=(-?[\d.]+)$/gm;
+
+export function craftDamage(t: string): number[] | null {
+  const at = t.search(/^QualityUpgrades=\{$/m);
+  if (at < 0) return null;
+  let end = -1;
+  for (let i = t.indexOf("{", at), depth = 0; i < t.length; i++) {
+    if (t[i] === "{") depth++;
+    else if (t[i] === "}" && --depth === 0) {
+      end = i;
+      break;
+    }
+  }
+  if (end < 0) return null;
+  const parts = t.slice(t.indexOf("{", at) + 1, end).split(new RegExp(`^(${CRAFT_STEPS.join("|")})=`, "m"));
+  const own = new Map<string, string>();
+  for (let i = 1; i < parts.length; i += 2) own.set(parts[i]!, parts[i + 1]!);
+  let total = 0;
+  return CRAFT_STEPS.map((step) => {
+    for (const m of (own.get(step) ?? "").matchAll(CRAFT_DAMAGE_RE)) total += Number(m[1]);
+    return total;
+  });
+}
+
+// Most weapons inherit Craftwork from base types whose records name no item:
+// the melee root, known by its category name, and the bases in
+// /SF/Weapons/Melee/, whose records follow that folder's type order (paired
+// weapons get less there). The polearm base, the only one with a skill tree of
+// its own, shows where that run of records starts.
+const MELEE_ROOT = "/SF/Types/Game/SFMeleeWeapon";
+const MELEE_BASES = "/SF/Weapons/Melee/";
+const POLEARM_BASE = "/SF/Weapons/Melee/TwoHandPolearmMeleeWeapon";
+
+function meleeBaseCraft(texts: string[], tree: TypeTree): { bases: Map<string, number[]>; aligned: boolean } {
+  const bases = new Map<string, number[]>();
+  const unnamed = (t: string | undefined): boolean => t !== undefined && !field(t, "TypeName") && !field(t, "LocalizeTag");
+  const root = texts.find((t) => !field(t, "TypeName") && field(t, "LocalizeTag") === "/Lotus/Language/Items/MeleeCategoryName");
+  const rootCraft = root ? craftDamage(root) : null;
+  if (!rootCraft) return { bases, aligned: false };
+  bases.set(MELEE_ROOT, rootCraft);
+  const folder = [...tree.keys()].filter((p) => p.startsWith(MELEE_BASES) && !p.slice(MELEE_BASES.length).includes("/"));
+  const anchors = texts.flatMap((t, i) => (unnamed(t) && field(t, "SkillTree") === BASE_SKILL_TREES[POLEARM_BASE] ? [i] : []));
+  const first = anchors.length === 1 ? anchors[0]! - folder.indexOf(POLEARM_BASE) : -1;
+  const run = folder.map((_, k) => texts[first + k]);
+  if (!folder.includes(POLEARM_BASE) || first < 0 || !run.every(unnamed)) return { bases, aligned: false };
+  for (const [k, type] of folder.entries()) {
+    const own = craftDamage(run[k]!);
+    if (own) bases.set(type, own);
+  }
+  return { bases, aligned: true };
+}
+
 export function buildArsenal(dict: Dict, texts: string[], tree: TypeTree = new Map()): ArsenalData {
   const weapons: Record<string, ArsenalWeapon> = {};
   const pacts: Record<string, string> = {};
+  const ownCraft = new Map<string, number[]>();
+  for (const t of texts) {
+    const k = field(t, "TypeName") ? null : defKey(t);
+    const c = k && !ownCraft.has(k) ? craftDamage(t) : null;
+    if (c) ownCraft.set(k!, c);
+  }
+  const { bases, aligned } = meleeBaseCraft(texts, tree);
+  const inheritedCraft = (type: string): number[] | null => {
+    for (let p = tree.get(type) ?? null, hops = 0; p && hops < 12; p = tree.get(p) ?? null, hops++) {
+      const c = bases.get(p);
+      if (c) return c;
+      if (p.startsWith(MELEE_BASES) && !aligned) return null;
+    }
+    return null;
+  };
   // A type can have several records under one name and icon; any of them may hold its skill tree.
   const ownTree = new Map<string, string>();
   for (const t of texts) {
@@ -798,7 +870,15 @@ export function buildArsenal(dict: Dict, texts: string[], tree: TypeTree = new M
       const tags = /^SearchTags=\{\n([\s\S]*?)\n\}/m.exec(t)?.[1] ?? "";
       const key = defKey(t);
       const skills = (key ? ownTree.get(key) : undefined) ?? inherited(type);
-      weapons[type] = { name, slot, style: field(t, "MeleeStyle") ?? null, damage: /\/DT_([A-Z]+)/.exec(tags)?.[1] ?? null, grip: (skills && gripNames.get(skills)) ?? null };
+      const craft = (key ? ownCraft.get(key) : undefined) ?? inheritedCraft(type);
+      weapons[type] = {
+        name,
+        slot,
+        style: field(t, "MeleeStyle") ?? null,
+        damage: /\/DT_([A-Z]+)/.exec(tags)?.[1] ?? null,
+        grip: (skills && gripNames.get(skills)) ?? null,
+        ...(craft ? { craftDamage: craft } : {}),
+      };
     } else if (cat === "Suits" && type.startsWith("/SF/Souls/")) {
       pacts[type] = name;
     }

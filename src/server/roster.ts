@@ -3,6 +3,7 @@ import { readDataJson } from "./paths";
 export interface RosterWeapon {
   class: string;
   slot: string;
+  craftDamage?: number[];
 }
 
 export interface Roster {
@@ -14,6 +15,7 @@ interface GameWeapon {
   name: string;
   slot: string;
   grip?: string | null;
+  craftDamage?: unknown;
 }
 
 interface Arsenal {
@@ -26,7 +28,13 @@ const byName = <T>(entries: [string, T][]): Record<string, T> => Object.fromEntr
 
 // Weapons are classed by their grip, as the game names it (Long Blade, Heavy…).
 export function buildRoster(arsenal: Arsenal | null): Roster {
-  const weapons = byName(Object.values(arsenal?.weapons ?? {}).map((w): [string, RosterWeapon] => [w.name, { class: w.grip || OTHER, slot: w.slot }]));
+  const craft = (v: unknown): number[] | null => (Array.isArray(v) && v.length === 5 && v.every((n) => typeof n === "number" && Number.isFinite(n)) ? v : null);
+  const weapons = byName(
+    Object.values(arsenal?.weapons ?? {}).map((w): [string, RosterWeapon] => {
+      const craftDamage = craft(w.craftDamage);
+      return [w.name, { class: w.grip || OTHER, slot: w.slot, ...(craftDamage ? { craftDamage } : {}) }];
+    }),
+  );
   const pacts = byName(Object.values(arsenal?.pacts ?? {}).map((n): [string, Record<string, never>] => [n, {}]));
   return { weapons, pacts };
 }

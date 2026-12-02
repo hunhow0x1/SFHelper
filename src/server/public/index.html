@@ -1612,12 +1612,12 @@
       }
 
       const CRAFTWORK = {
-        IQ_WORN: { name: "Stock", bonus: 0, tier: 0, max: 1 },
-        IQ_MILITARY: { name: "Military", bonus: 4, tier: 1, max: 3 },
-        IQ_OFFICER: { name: "Officer", bonus: 8, tier: 2, max: 4 },
-        IQ_NOBLE: { name: "Noble", bonus: 12, tier: 3, max: 5 },
-        IQ_MASTERWORK: { name: "Sovereign", bonus: 16, tier: 4, max: 6 },
-        IQ_LEGENDARY: { name: "Legendary", bonus: 20, tier: 5, max: 8 },
+        IQ_WORN: { name: "Stock", tier: 0, max: 1 },
+        IQ_MILITARY: { name: "Military", tier: 1, max: 3 },
+        IQ_OFFICER: { name: "Officer", tier: 2, max: 4 },
+        IQ_NOBLE: { name: "Noble", tier: 3, max: 5 },
+        IQ_MASTERWORK: { name: "Sovereign", tier: 4, max: 6 },
+        IQ_LEGENDARY: { name: "Legendary", tier: 5, max: 8 },
       };
       const craftworkInfo = (q) => CRAFTWORK[q] || null;
       const cleanTemper = (tag) =>
@@ -2609,10 +2609,12 @@
           ["Trades left today", t.remaining != null ? `${t.remaining} / ${t.max ?? "—"}` : "—", "Resets at 00:00 UTC. You get Envoy Rank + 1 trades a day."],
           ["Trades recorded", fmt(history.reduce((n, x) => n + (x.count || 1), 0)), "Since SFHelper started tracking"],
           ["Today", fmt(history.filter((x) => x.at.slice(0, 10) === today).reduce((n, x) => n + (x.count || 1), 0)), "Trades recorded since 00:00 UTC"],
-          ["Scutage paid", fmt(scutage), "Scutage is paid on what you receive: 220 Dracs for each Common item, 440 for Uncommon, 880 for Rare"],
+          ["Scutage paid", fmt(scutage), "Scutage is paid on what you receive: 220 Dracs for each Common item, 440 for Uncommon, 880 for Rare", "img/game/dracs.png"],
         ];
         const tileHtml = tiles
-          .map(([l, v, tip]) => `<div class="stat" title="${tip}"><div class="n">${v}</div><div class="l">${l}</div></div>`)
+          .map(([l, v, tip, icon]) => icon
+            ? `<div class="stat curstat" title="${tip}"><img class="curicn" src="${icon}" alt="Dracs" onerror="this.remove()"><div class="n">${v}</div><div class="l">${l}</div></div>`
+            : `<div class="stat" title="${tip}"><div class="n">${v}</div><div class="l">${l}</div></div>`)
           .join("");
         $("tradeTiles").innerHTML = tileHtml;
         $("overviewTradeTiles").innerHTML = tileHtml;
@@ -4592,8 +4594,14 @@
           return `<div class="gear pact">${head()}${joinery}${runes}${totems}${pactTreeHtml(slot.arts, slot.artTree)}</div>`;
         }
         const cw = craftworkInfo(slot.craftwork);
+        const steps = (WEAPON_ROSTER[shortName(slot.type)] || {}).craftDamage || null;
+        const craft = cw && cw.tier && steps ? steps[cw.tier - 1] : null;
+        const even = steps && steps.every((v, i) => v === steps[0] * (i + 1));
+        const holds = cw ? `holds up to ${cw.max} Temper${cw.max === 1 ? "" : "s"}` : "";
         const cwBadge = cw
-          ? `<span class="cw cw${cw.tier}" title="+${cw.bonus} damage · up to ${cw.max} tempers">${cw.name} · +${cw.bonus}</span>`
+          ? craft
+            ? `<span class="cw cw${cw.tier}" title="${escHtml(`${cw.name} Craftwork: +${craft} Damage${even ? ` (+${steps[0]} for each Craftwork above Stock)` : ""}, ${holds}`)}">${cw.name} · +${craft} Damage</span>`
+            : `<span class="cw cw${cw.tier}" title="${escHtml(`${cw.name} Craftwork ${holds}`)}">${cw.name}</span>`
           : slot.craftwork ? `<span class="cw">${slot.craftwork}</span>` : "";
         const tempers = slot.tempers.length ? prop("Tempers", temperChips(slot.tempers)) : "";
         const body = joinery + runes + totems + tempers || '<div class="prop muted">Nothing socketed.</div>';
