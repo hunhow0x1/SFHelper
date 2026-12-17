@@ -167,6 +167,12 @@
     "Spirit": 0,
     "Grace": 6
   },
+  "ThawtideTotem": {
+    "name": "Slumbersun Ornament",
+    "Courage": 0,
+    "Spirit": 3,
+    "Grace": 3
+  },
   "ThreeMoonGodsTotem": {
     "name": "Selenelion",
     "Courage": 3,

@@ -1,5 +1,5 @@
 {
-  "patch": "P17",
+  "patch": "P17.5",
   "weapons": {
     "/SF/Weapons/Melee/OneHand/BitasEdge/SecondaryBitasEdgeDualSickleMeleeWeapon": {
       "name": "Goody's Edge",
@@ -617,6 +617,20 @@
         20
       ]
     },
+    "/SF/Weapons/Melee/TwoHand/SinecureKnightGreatSword/SinecureKnightGreatSwordMeleeWeapon": {
+      "name": "Vylleis-I",
+      "slot": "Primary",
+      "style": "MS_BO_STAFF",
+      "damage": "SLASH",
+      "grip": "Polearm",
+      "craftDamage": [
+        4,
+        8,
+        12,
+        16,
+        20
+      ]
+    },
     "/SF/Weapons/Melee/TwoHand/SinecureKnightMace/SinecureKnightTwoHandedMaceMeleeWeapon": {
       "name": "Orst-III",
       "slot": "Primary",
@@ -771,6 +785,20 @@
         20
       ]
     },
+    "/SF/Weapons/Ranged/OneHand/ThawtideStaff/ThawtideStaffCasterRangedMeleeWeapon": {
+      "name": "Faider's Crook",
+      "slot": "Primary",
+      "style": "MS_MONKEY_STAFF",
+      "damage": "ELECTRICITY",
+      "grip": "Magick",
+      "craftDamage": [
+        4,
+        8,
+        12,
+        16,
+        20
+      ]
+    },
     "/SF/Weapons/Ranged/OneHand/WazzardStaff/WazzardStaffCasterRangedMeleeWeapon": {
       "name": "The Erstroot",
       "slot": "Primary",
@@ -899,6 +927,20 @@
     },
     "/SF/Weapons/Ranged/TwoHand/StarterBow/StarterBowRangedMeleeWeapon": {
       "name": "Thistle",
+      "slot": "Primary",
+      "style": "MS_BOW",
+      "damage": "SLASH",
+      "grip": "Bow",
+      "craftDamage": [
+        4,
+        8,
+        12,
+        16,
+        20
+      ]
+    },
+    "/SF/Weapons/Ranged/TwoHand/ThawtideBow/ThawtideBowRangedMeleeWeapon": {
+      "name": "Fletchnockt-X",
       "slot": "Primary",
       "style": "MS_BOW",
       "damage": "SLASH",

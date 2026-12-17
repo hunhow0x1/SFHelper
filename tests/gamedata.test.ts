@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -7,6 +8,7 @@ import { findCacheDir, findRootEntry, hostPath, readEntry, tocIndex } from "../s
 import { readLanguages } from "../src/gamedata/formats";
 import { buildArmour, buildArsenal, craftDamage, buildEnemies, aspectManifests, buildNames, buildPactArtTexts, buildPactArtValues, buildTalismans, buildTempers, buildTotemData, buildUpgrades, buildFactionRanks, runeTemplateValues, itemIconPaths, withRetired, gamePatch } from "../src/gamedata/builders";
 import { locValues, parseChunk, parseLocScript } from "../src/gamedata/luau";
+import { agentName } from "../src/server/enemies";
 import { decodeBC3, encodePng, mipChain, textureImage } from "../src/gamedata/textures";
 import { loggedGame } from "../src/server/gameLog";
 
@@ -219,6 +221,37 @@ describe("building SFHelper's data from the game", () => {
     );
     expect(enemies.names).toMatchObject({ mockerystonewomanarmoredsubbossavatar: "Ceptet", mockerystonemanarmoredavatar: "Gravestone Mockery" });
     expect(enemies.names.mockerystonewomanavatar).toBeUndefined();
+  });
+
+  it("names 17.5's Sinecure bosses, whose types put SubBoss after Avatar", () => {
+    const base = "/SF/Types/Enemies/Sinecure";
+    const tree = new Map<string, string | null>([
+      [`${base}/SinecureKnightGreatswordAvatar`, `${base}/SinecureKnightAvatarBase`],
+      [`${base}/SinecureKnightGreatswordAvatarSubBossProc`, `${base}/SinecureKnightGreatswordAvatar`],
+      [`${base}/SinecureKnightGreatswordAvatarOfficer`, `${base}/SinecureKnightGreatswordAvatar`],
+      [`${base}/SinecureHunterBowAvatarSubBossSiege`, `${base}/SinecureHunterBowAvatar`],
+      ["/SF/Types/Enemies/Melee/FaiderFowlSubBossAvatar", `${base}/SinecureKnightGreatswordAvatar`],
+    ]);
+    const enemies = buildEnemies(
+      {
+        "/SF/Language/Codex/SinecureKnightGreatSwordAvatarName": "Sinecure Knight",
+        "/SF/Language/Codex/SinecureKnightGreatSwordSubBossProcAvatarName": "Sinecure-errant Vella",
+        "/SF/Language/Codex/SinecureKnightGreatSwordAvatarOfficerName": "Sinecure Officer",
+        "/SF/Language/Codex/RangedHunterSubBossSiegeAvatarName": "Banneret Anara",
+        "/SF/Language/Characters/FaiderFowl": "Faider Fowl",
+      },
+      tree,
+    );
+    expect(enemies.names).toMatchObject({
+      sinecureknightgreatswordavatar: "Sinecure Knight",
+      sinecureknightgreatswordavatarsubbossproc: "Sinecure-errant Vella",
+      sinecureknightgreatswordavatarofficer: "Sinecure Officer",
+      sinecurehunterbowavatarsubbosssiege: "Banneret Anara",
+      faiderfowlsubbossavatar: "Faider Fowl",
+    });
+    expect(agentName("SinecureKnightGreatswordAgentSubBossProc", enemies)).toBe("Sinecure-errant Vella");
+    expect(agentName("SinecureHunterBowAgentSubBossSiege", enemies)).toBe("Banneret Anara");
+    expect(agentName("FaiderFowlSubBossAgent", enemies)).toBe("Faider Fowl");
   });
 
   it("reads Pact Art numbers, and each faction's rank caps from its titles", () => {
@@ -448,7 +481,8 @@ describe("runes, Talismans and armour from the game files", () => {
     expect(buildTalismans(dict, texts)).toEqual({ CardinalTotem: { name: "Cardinal Charm", Courage: 1, Spirit: 2, Grace: 1 } });
     const none = { physical: {}, magick: {}, stability: {} };
     const previous = { "Arbearer's Braes": { slot: "Leggings" as const, set: "Arbearer", rarity: "Rare", physical: 5, magick: 1, stability: 4, requires: {}, attunements: none }, "Helmless": { slot: "Helm" as const, set: "Underwear", rarity: "Common", physical: 0, magick: 0, stability: 0, requires: {}, attunements: none } };
-    expect(buildArmour({ ...dict, "/L/Lockmaw": "Shrike's Lockmaw" }, texts, previous)).toEqual({
+    const renamed = { ...previous, "Pensive's Cloak": previous.Helmless };
+    expect(buildArmour({ ...dict, "/L/Lockmaw": "Shrike's Lockmaw", "/L/NoHelm": "Helmless" }, texts, renamed)).toEqual({
       "Arbearer's Braes": { slot: "Leggings", set: "Arbearer", rarity: "Rare", physical: 5, magick: 1, stability: 4, requires: { Courage: 19 }, attunements: none },
       "Ceptet's Gaiters": { slot: "Leggings", set: "Ceptet", rarity: "Rare", physical: 5, magick: 1, stability: 4, requires: { Courage: 19 }, attunements: none },
       "Ceptet's Headstone": { slot: "Helm", set: "Ceptet", rarity: "Common", physical: 4, magick: 2, stability: 2, requires: {}, attunements: none },
@@ -533,6 +567,20 @@ describe("rune numbers from the game's scripts", () => {
     expect(await locValues(source, { ...ls!, fn: "Missing" })).toBeNull();
   });
 
+  it("reads the versions the game uses, and refuses ones it doesn't know", () => {
+    const as = (version: number) => Buffer.from([version, ...bytes.subarray(1)]);
+    expect(parseChunk(as(9)).protos).toHaveLength(2);
+    expect(() => parseChunk(as(10))).toThrow("unsupported script version 10");
+  });
+
+  it("ships every rune and Totem with its numbers", () => {
+    const read = (name: string) => JSON.parse(readFileSync(join(__dirname, "../src/server/public", name), "utf8")) as unknown;
+    const { runes } = read("upgrades.json") as { runes: Record<string, { name: string; text: string | null; vals: object | null }> };
+    expect(Object.values(runes).filter((r) => r.text?.includes("|") && !r.vals).map((r) => r.name)).toEqual([]);
+    const totems = read("totemdata.json") as Record<string, { effect: string; base: string[][]; grip: string[][] }>;
+    expect(Object.entries(totems).filter(([, t]) => t.effect.includes("$") && [...t.base, ...t.grip].some((v) => !v.length)).map(([n]) => n)).toEqual([]);
+  });
+
   it("fills a description's placeholders only when the game has every number", () => {
     const text = "Deals |DAMAGE|% for |DURATION| seconds.";
     expect(runeTemplateValues(text, { DAMAGE: ["1", "2", "3", "4"], DURATION: ["5", "6", "7", "8"] })).toEqual({ DAMAGE: ["1", "2", "3", "4"], DURATION: ["5", "6", "7", "8"] });
@@ -567,6 +615,15 @@ describe("Tempers, Totem cards and Pact Arts in the game's own words", () => {
       "Far Foul": { types: ["/SF/Upgrades/Totems/FarFoul"], animal: "Hare", enhances: "Pull Smite", description: "Within feather's reach", effect: "Increases Pull Smite Range by +$1m.", base: [["2", "3", "4", "5"]], grip: [["3", "4", "6", "8"]] },
     });
     expect((await buildTotemData(dict, texts, null, async () => null))["Far Foul"]).toMatchObject({ animal: "Rabbit", base: [[]] });
+    const trigger = async (condition: string) => {
+      const def = `LocalizeTag=/M/N\nLocalizeDescTag=/M/D\n${icon}EnhancementTag=/M/E\n${condition ? `ConditionalUpgrades={\n/SF/Upgrades/ModConditions/Weapons/${condition}\n}\n` : ""}`;
+      return (await buildTotemData(dict, [texts[1]!, def], null, async () => null))["Far Foul"]!.enhances;
+    };
+    expect(await trigger("")).toBe("Runes (Passive)");
+    expect(await trigger("OnFreeSoulCollectWeaponCondition")).toBe("Pull Smite");
+    expect(await trigger("OnRuneSuccessWeaponCondition")).toBe("Rune Activation");
+    expect(await trigger("OnSmiteWeaponCondition")).toBe("Smite Proc");
+    expect(await trigger("OnSomethingNewCondition")).toBe("");
     expect(buildPactArtTexts(dict, texts)).toEqual({ Barkbare: "Like grafting tree bark." });
   });
 });

@@ -9,8 +9,8 @@
       "fragments": 3,
       "consumed": true,
       "gives": 1,
-      "dracs": 2500,
-      "seconds": 36000,
+      "dracs": 3500,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Holiday/PumpkinSeedResource",
@@ -44,7 +44,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -82,7 +82,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -120,7 +120,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -158,7 +158,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -196,7 +196,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -234,7 +234,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -272,7 +272,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Textiles/DendritWeaveResource",
@@ -310,7 +310,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Textiles/DendritWeaveResource",
@@ -348,7 +348,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -386,7 +386,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -425,7 +425,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -464,7 +464,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -503,7 +503,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Textiles/WornLeatherResource",
@@ -541,7 +541,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -579,7 +579,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Textiles/WornLeatherResource",
@@ -617,7 +617,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Textiles/WornLeatherResource",
@@ -655,7 +655,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -693,7 +693,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Textiles/WornLeatherResource",
@@ -731,7 +731,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Textiles/DendritWeaveResource",
@@ -770,7 +770,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -809,7 +809,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Inorganics/CorruptOnyxResource",
@@ -847,8 +847,8 @@
       "fragments": 1,
       "consumed": true,
       "gives": 1,
-      "dracs": 2000,
-      "seconds": 0,
+      "dracs": 2500,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -886,7 +886,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Textiles/DendritWeaveResource",
@@ -951,7 +951,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Textiles/WornLeatherResource",
@@ -989,7 +989,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -1028,7 +1028,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -1067,7 +1067,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -1106,7 +1106,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 26000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -1145,7 +1145,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -1184,7 +1184,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -1223,7 +1223,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Inorganics/CorruptOnyxResource",
@@ -1261,7 +1261,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Inorganics/SilistytResource",
@@ -1299,7 +1299,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Inorganics/CorruptOnyxResource",
@@ -1337,7 +1337,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Inorganics/OdenSynsylkResource",
@@ -1377,7 +1377,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Inorganics/OdenSynsylkResource",
@@ -1417,7 +1417,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Textiles/WornLeatherResource",
@@ -1447,102 +1447,6 @@
         "Grace": 12
       }
     },
-    "/SF/Types/Recipes/Armor/MendicantDrudgeChestBlueprint": {
-      "name": "Corpse's Carapace",
-      "station": "Blacksmith",
-      "kind": "Armour",
-      "result": "/SF/Upgrades/Skins/Body/MendicantDrudgeBody",
-      "rarity": "RARE",
-      "fragments": 4,
-      "consumed": true,
-      "gives": 1,
-      "dracs": 3500,
-      "seconds": 72000,
-      "ingredients": [
-        {
-          "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
-          "name": "Scrap Iron",
-          "count": 45
-        },
-        {
-          "type": "/SF/Types/PickUps/Resources/Textiles/DendritWeaveResource",
-          "name": "Dendrit Weave",
-          "count": 40
-        },
-        {
-          "type": "/SF/Types/PickUps/Resources/Organics/MoraniteResource",
-          "name": "Moranite",
-          "count": 12
-        }
-      ],
-      "desc": "The sabatons that lead the final march of old Midrath. \n\nCarnelian gems trail down the greaves like beads of blood. A warning, an omen, of the ruin that would come. In its afterlife, the metal has taken on a strange fluidity. Ichorous, even without its corrupted host.",
-      "icon": "img/game/storeitems-cuirass-mendicantkingcuirass.png",
-      "slot": "Cuirass"
-    },
-    "/SF/Types/Recipes/Armor/MendicantDrudgeHelmBlueprint": {
-      "name": "Drudger's Helm",
-      "station": "Blacksmith",
-      "kind": "Armour",
-      "result": "/SF/Upgrades/Skins/Helmets/MendicantDrudgeHelmet",
-      "rarity": "RARE",
-      "fragments": 2,
-      "consumed": true,
-      "gives": 1,
-      "dracs": 3500,
-      "seconds": 72000,
-      "ingredients": [
-        {
-          "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
-          "name": "Scrap Iron",
-          "count": 45
-        },
-        {
-          "type": "/SF/Types/PickUps/Resources/Textiles/WornLeatherResource",
-          "name": "Patch Leather",
-          "count": 40
-        },
-        {
-          "type": "/SF/Types/PickUps/Resources/Organics/RiverPearlResource",
-          "name": "River Pearl",
-          "count": 12
-        }
-      ],
-      "desc": "The heavy helm of the Mendicant King.\n\nOnce a glowing symbol of Midrathian power. Now, whether by form or by memory, corrupted. The noble mask contorts into toothed maw. Tuvalkane seems hesitant to steelsing his crown.",
-      "icon": "img/game/storeitems-helmets-mendicantkinghelmet.png",
-      "slot": "Helm"
-    },
-    "/SF/Types/Recipes/Armor/MendicantDrudgeLegsBlueprint": {
-      "name": "Greaves of the Grave",
-      "station": "Blacksmith",
-      "kind": "Armour",
-      "result": "/SF/Upgrades/Skins/Legs/MendicantDrudgeLegs",
-      "rarity": "RARE",
-      "fragments": 3,
-      "consumed": true,
-      "gives": 1,
-      "dracs": 3500,
-      "seconds": 72000,
-      "ingredients": [
-        {
-          "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
-          "name": "Scrap Iron",
-          "count": 45
-        },
-        {
-          "type": "/SF/Types/PickUps/Resources/Textiles/DendritWeaveResource",
-          "name": "Dendrit Weave",
-          "count": 40
-        },
-        {
-          "type": "/SF/Types/PickUps/Resources/Organics/MoraniteResource",
-          "name": "Moranite",
-          "count": 12
-        }
-      ],
-      "desc": "The sabatons that lead the final march of old Midrath. \n\nCarnelian gems trail down the greaves like beads of blood. A warning, an omen, of the ruin that would come. In its afterlife, the metal has taken on a strange fluidity. Ichorous, even without its corrupted host.",
-      "icon": "img/game/storeitems-leggings-mendicantkingleggings.png",
-      "slot": "Leggings"
-    },
     "/SF/Types/Recipes/Armor/MendicantKingHelmBlueprint": {
       "name": "Bascinet of The Mendicant King",
       "station": "Blacksmith",
@@ -1553,7 +1457,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -1592,7 +1496,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -1631,7 +1535,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -1670,7 +1574,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Textiles/DendritWeaveResource",
@@ -1708,7 +1612,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Textiles/WornLeatherResource",
@@ -1746,7 +1650,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -1784,7 +1688,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Textiles/WornLeatherResource",
@@ -1823,7 +1727,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Textiles/DendritWeaveResource",
@@ -1862,7 +1766,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -1901,7 +1805,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -1940,7 +1844,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -1979,7 +1883,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Textiles/DendritWeaveResource",
@@ -2018,7 +1922,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -2057,7 +1961,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -2096,7 +2000,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -2134,7 +2038,7 @@
       "fragments": 1,
       "consumed": true,
       "gives": 1,
-      "dracs": 1500,
+      "dracs": 2500,
       "seconds": 14400,
       "ingredients": [
         {
@@ -2174,7 +2078,7 @@
       "fragments": 1,
       "consumed": true,
       "gives": 1,
-      "dracs": 1500,
+      "dracs": 2500,
       "seconds": 14400,
       "ingredients": [
         {
@@ -2206,7 +2110,7 @@
       }
     },
     "/SF/Types/Recipes/Armor/OrlickTorsoBlueprint": {
-      "name": "Pensive's Cloak",
+      "name": "Pensive's Mantle",
       "station": "Blacksmith",
       "kind": "Armour",
       "result": "/SF/Upgrades/Skins/Body/OrlickBody",
@@ -2215,7 +2119,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 1500,
-      "seconds": 14400,
+      "seconds": 0,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Textiles/DendritWeaveResource",
@@ -2233,7 +2137,7 @@
           "count": 10
         }
       ],
-      "desc": "A long stretch of Pensive's greys wrapped into a scholar's cloak.\n\nThe College of Pensive's is a drafty old tower, but a Pensive's cloak does more than protect from dusty draft. When unfurled in full, one finds false stitches and hidden pouches sewn into every inch. 'Tis a Pensive's custom to hide unfinished treatises from prying eyes. \n\nOne wonders what other secrets may be unveiled to its wearer...",
+      "desc": "A long stretch of Pensive's greys wrapped into a scholar's cloak.\n\nThe College of Pensive's is a drafty old tower, but a Pensive's Mantle does more than protect from dusty draft. When unfurled in full, one finds false stitches and hidden pouches sewn into every inch. 'Tis a Pensive's custom to hide unfinished treatises from prying eyes. \n\nOne wonders what other secrets may be unveiled to its wearer...",
       "icon": "img/game/storeitems-cuirass-orlickcuirass.png",
       "slot": "Cuirass",
       "scaling": [
@@ -2255,7 +2159,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 1500,
-      "seconds": 14400,
+      "seconds": 0,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Holiday/PumpkinSeedResource",
@@ -2285,7 +2189,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 750,
-      "seconds": 1800,
+      "seconds": 0,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -2320,7 +2224,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 750,
-      "seconds": 1800,
+      "seconds": 0,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -2355,7 +2259,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 750,
-      "seconds": 1800,
+      "seconds": 0,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -2390,7 +2294,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 750,
-      "seconds": 1800,
+      "seconds": 0,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -2425,7 +2329,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 750,
-      "seconds": 1800,
+      "seconds": 0,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -2460,7 +2364,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 750,
-      "seconds": 1800,
+      "seconds": 0,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -2495,7 +2399,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 750,
-      "seconds": 1800,
+      "seconds": 0,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -2530,7 +2434,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 750,
-      "seconds": 1800,
+      "seconds": 0,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -2565,7 +2469,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 750,
-      "seconds": 1800,
+      "seconds": 0,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -2599,8 +2503,8 @@
       "fragments": 2,
       "consumed": true,
       "gives": 1,
-      "dracs": 2500,
-      "seconds": 36000,
+      "dracs": 3500,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Holiday/PumpkinSeedResource",
@@ -2633,8 +2537,8 @@
       "fragments": 2,
       "consumed": true,
       "gives": 1,
-      "dracs": 2500,
-      "seconds": 36000,
+      "dracs": 3500,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -2662,6 +2566,126 @@
         "Courage": 13
       }
     },
+    "/SF/Types/Recipes/Armor/ThawtideMailHelmBlueprint": {
+      "name": "Fowl Cowl",
+      "station": "Blacksmith",
+      "kind": "Armour",
+      "result": "/SF/Upgrades/Skins/Helmets/ThawtideMailHelmet",
+      "rarity": "UNCOMMON",
+      "fragments": 2,
+      "consumed": true,
+      "gives": 1,
+      "dracs": 2500,
+      "seconds": 14400,
+      "ingredients": [
+        {
+          "type": "/SF/Types/PickUps/Resources/Textiles/WornLeatherResource",
+          "name": "Patch Leather",
+          "count": 30
+        },
+        {
+          "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
+          "name": "Scrap Iron",
+          "count": 20
+        },
+        {
+          "type": "/SF/Types/PickUps/Resources/Textiles/DendritWeaveResource",
+          "name": "Dendrit Weave",
+          "count": 30
+        }
+      ],
+      "desc": "The cardinal-red cowl of ol' Faider Fowl.\n\nThe Thawtide tales tell of a man whose mighty \"hee ho\" calls all the Cardinals of Midrath to nest under his great red cloak. This armoured cowl matches the old fables in every detail... Though the knitting is awfully messy.",
+      "icon": "img/game/storeitems-helmets-thawtide2026helmet.png",
+      "slot": "Helm",
+      "scaling": [
+        "Courage",
+        "Spirit",
+        "Grace"
+      ],
+      "requires": {
+        "Courage": 10
+      }
+    },
+    "/SF/Types/Recipes/Armor/ThawtideMailLegsBlueprint": {
+      "name": "Fowl Trousers",
+      "station": "Blacksmith",
+      "kind": "Armour",
+      "result": "/SF/Upgrades/Skins/Legs/ThawtideMailLegs",
+      "rarity": "UNCOMMON",
+      "fragments": 3,
+      "consumed": true,
+      "gives": 1,
+      "dracs": 2500,
+      "seconds": 14400,
+      "ingredients": [
+        {
+          "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
+          "name": "Scrap Iron",
+          "count": 30
+        },
+        {
+          "type": "/SF/Types/PickUps/Resources/Textiles/DendritWeaveResource",
+          "name": "Dendrit Weave",
+          "count": 30
+        },
+        {
+          "type": "/SF/Types/PickUps/Resources/Textiles/WornLeatherResource",
+          "name": "Patch Leather",
+          "count": 30
+        }
+      ],
+      "desc": "The feather-light trousers of ol' Faider Fowl.\n\nNe'er to walk on snow nor ice, these festive feet float high above the Thawtide clouds. 'Tis said it is the flapping of many cardinals tucked 'neath his cloak that gives Faider the power of flight! Yet there is not a wingbeat to be heard...",
+      "icon": "img/game/storeitems-leggings-thawtide2026leggings.png",
+      "slot": "Leggings",
+      "scaling": [
+        "Courage",
+        "Spirit",
+        "Grace"
+      ],
+      "requires": {
+        "Courage": 10
+      }
+    },
+    "/SF/Types/Recipes/Armor/ThawtideMailTorsoBlueprint": {
+      "name": "Fowl Coatmail",
+      "station": "Blacksmith",
+      "kind": "Armour",
+      "result": "/SF/Upgrades/Skins/Body/ThawtideMailBody",
+      "rarity": "UNCOMMON",
+      "fragments": 4,
+      "consumed": true,
+      "gives": 1,
+      "dracs": 2500,
+      "seconds": 14400,
+      "ingredients": [
+        {
+          "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
+          "name": "Scrap Steel",
+          "count": 40
+        },
+        {
+          "type": "/SF/Types/PickUps/Resources/Textiles/DendritWeaveResource",
+          "name": "Dendrit Weave",
+          "count": 35
+        },
+        {
+          "type": "/SF/Types/PickUps/Resources/Organics/MoraniteResource",
+          "name": "Moranite",
+          "count": 6
+        }
+      ],
+      "desc": "The ever-widening belt of ol' Faider Fowl. \n\n\"Jolly round does Faider grow, with fowly friends tucked ‘neath his cloak!\" Though it is not his cloak that seems to stretch, rather his belt so filled with feather down... One can only imagine the festive feast Faider subsists on!",
+      "icon": "img/game/storeitems-cuirass-thawtide2026cuirass.png",
+      "slot": "Cuirass",
+      "scaling": [
+        "Courage",
+        "Spirit",
+        "Grace"
+      ],
+      "requires": {
+        "Courage": 10
+      }
+    },
     "/SF/Types/Recipes/Armor/TuvalkaneHelmBlueprint": {
       "name": "Steelsinger's Circlet",
       "station": "Blacksmith",
@@ -2672,7 +2696,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -2710,7 +2734,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -2748,7 +2772,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -2785,8 +2809,8 @@
       "fragments": 3,
       "consumed": true,
       "gives": 1,
-      "dracs": 2500,
-      "seconds": 36000,
+      "dracs": 3500,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Holiday/PumpkinSeedResource",
@@ -2843,7 +2867,7 @@
         }
       ],
       "desc": "An effigy left by Epona of the coven, Druid Ward to the Omen Bear.\n\n\"May my mem'ry weep you silvern tears. And water well the Wevetroots. For a humble life of reverent weeding, is not oft' remembered but always goode.\nRouse my mem'ry from the earth. From will-o-frond, from fair wyrmwort. Lucky I, consumed by roots, for hiding well from royal court.\"",
-      "icon": "img/game/storeitems-palettes-palettechildrenofalca.png"
+      "icon": "img/game/storeitems-palettes-palettebase.png"
     },
     "/SF/Types/Recipes/ColorPalettes/KithofKingsPalletteBlueprint": {
       "name": "Rhiannon",
@@ -2879,7 +2903,7 @@
         }
       ],
       "desc": "An effigy left by Rhiannon of the coven, Fire Mage to Queen Muireall Jotar.\n\n\"May my mem'ry burn by fire, by fury. Settled scores and vying pride. Of a hungry princess I stoked to greatness. Of a long, red strife 'till last I died.\nRouse my mem'ry from the earth. From fungus fire, from Mora's kiss. For last, they found me, drowned me deep. To never sail to rings of 'Dris.\"",
-      "icon": "img/game/storeitems-palettes-palettekithofkings.png"
+      "icon": "img/game/storeitems-palettes-palettebase.png"
     },
     "/SF/Types/Recipes/ColorPalettes/SilentRosePalletteBlueprint": {
       "name": "Sigil",
@@ -2915,7 +2939,43 @@
         }
       ],
       "desc": "An effigy left by Sigil of the coven, seer of the Silent Rose.\n\n\"May my mem'ry stir you from the song. Wake you from your sleep enslaved. Know 'tis for my love I've run, and bid return soon she is saved.\nRouse my mem'ry from the earth. From hymn rose hear my rebel song. For in our time, Alca needs witches. Promise dears, I won't be long.\"",
-      "icon": "img/game/storeitems-palettes-palettesilentrose.png"
+      "icon": "img/game/storeitems-palettes-palettebase.png"
+    },
+    "/SF/Types/Recipes/ColorPalettes/Thawtide2026PalletteBlueprint": {
+      "name": "Fowl Tidings",
+      "station": "Brewing",
+      "kind": "Palettes",
+      "result": "/SF/Types/Items/ColorPalettes/Thawtide2026Palette",
+      "rarity": null,
+      "fragments": 3,
+      "consumed": true,
+      "gives": 1,
+      "dracs": 10,
+      "seconds": 10,
+      "ingredients": [
+        {
+          "type": "/SF/Types/PickUps/Resources/Organics/Flowers/HymmRoseResource",
+          "name": "Hymn Rose",
+          "count": 20
+        },
+        {
+          "type": "/SF/Types/PickUps/Resources/Organics/Flowers/MorasKissResource",
+          "name": "Mora's Kiss",
+          "count": 20
+        },
+        {
+          "type": "/SF/Types/PickUps/Resources/Organics/Mushrooms/FireFungusResource",
+          "name": "Fire Fungus",
+          "count": 15
+        },
+        {
+          "type": "/SF/Types/PickUps/Resources/Organics/Flowers/WinterRoseResource",
+          "name": "Algid Rose",
+          "count": 20
+        }
+      ],
+      "desc": "A batch of hues brewed in the spirit of Thawtide. “See his cloak in Longnight skies, feed his birds or the sun won’t rise!”",
+      "icon": "img/game/storeitems-palettes-palettebase.png"
     },
     "/SF/Types/Recipes/Consumeables/PetFood/WolfAdultUpgradeFoodBlueprint": {
       "name": "Bairnday Biscuit",
@@ -3521,7 +3581,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 0,
-      "seconds": 97200,
+      "seconds": 43200,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -3552,7 +3612,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 0,
-      "seconds": 97200,
+      "seconds": 43200,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -3583,7 +3643,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 0,
-      "seconds": 97200,
+      "seconds": 43200,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -3614,7 +3674,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 0,
-      "seconds": 97200,
+      "seconds": 43200,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -3645,7 +3705,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 0,
-      "seconds": 97200,
+      "seconds": 43200,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -3676,7 +3736,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 0,
-      "seconds": 97200,
+      "seconds": 43200,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -3707,7 +3767,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 0,
-      "seconds": 97200,
+      "seconds": 43200,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -3738,7 +3798,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 0,
-      "seconds": 97200,
+      "seconds": 43200,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -3769,7 +3829,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 0,
-      "seconds": 97200,
+      "seconds": 43200,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -3800,7 +3860,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 0,
-      "seconds": 97200,
+      "seconds": 43200,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -3857,7 +3917,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -3891,11 +3951,11 @@
       "kind": "Weapons",
       "result": "/SF/Weapons/Ranged/OneHand/OdeStaffCaster/OdeStaffCasterRangedMeleeWeapon",
       "rarity": "RARE",
-      "fragments": 2,
+      "fragments": 3,
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Inorganics/OdeGraphiteResource",
@@ -3931,11 +3991,11 @@
       "kind": "Weapons",
       "result": "/SF/Weapons/Ranged/OneHand/OdeZapStaffCaster/OdeZapStaffCasterRangedMeleeWeapon",
       "rarity": "RARE",
-      "fragments": 2,
+      "fragments": 3,
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Inorganics/OdeGraphiteResource",
@@ -3963,6 +4023,44 @@
         "Spirit": 11
       }
     },
+    "/SF/Types/Recipes/Weapons/Caster/Blueprints/ThawtideStaffCasterRangedMeleeWeaponBlueprint": {
+      "name": "Faider's Crook",
+      "station": "Blacksmith",
+      "kind": "Weapons",
+      "result": "/SF/Weapons/Ranged/OneHand/ThawtideStaff/ThawtideStaffCasterRangedMeleeWeapon",
+      "rarity": "UNCOMMON",
+      "fragments": 2,
+      "consumed": true,
+      "gives": 1,
+      "dracs": 2500,
+      "seconds": 14400,
+      "ingredients": [
+        {
+          "type": "/SF/Types/PickUps/Resources/Organics/WhispPlanksResource",
+          "name": "Whisprig",
+          "count": 25
+        },
+        {
+          "type": "/SF/Types/PickUps/Resources/Organics/KnotwoodPlanksResource",
+          "name": "Knotwood",
+          "count": 25
+        },
+        {
+          "type": "/SF/Types/PickUps/Resources/Organics/SapphelineResource",
+          "name": "Sappheline",
+          "count": 8
+        }
+      ],
+      "desc": "The magickal staff of Thawtide legend... Or so it seems.\n\nFaider be to cardinal as shepherd be to sheep. 'Tis said that with a wave of his Crook, ol' Faider Fowl could call all the Cardinals of Midrath to his will. Though this staff sings not with the Cardinal chirp, but Voltaic charge. A divine conduit of Mora's Courage? Or an Ode'n weapon most fowl?",
+      "icon": "img/game/storeitems-weapons-thawtidestaff.png",
+      "slot": "Primary",
+      "scaling": [
+        "Spirit"
+      ],
+      "requires": {
+        "Spirit": 14
+      }
+    },
     "/SF/Types/Recipes/Weapons/CleansedSpearMeleeWeaponBlueprint": {
       "name": "Duhk Halic",
       "station": "Blacksmith",
@@ -3973,7 +4071,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -4012,7 +4110,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -4050,7 +4148,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -4089,7 +4187,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -4128,7 +4226,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -4167,7 +4265,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -4206,7 +4304,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -4245,7 +4343,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -4285,7 +4383,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -4324,7 +4422,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -4359,11 +4457,11 @@
       "kind": "Weapons",
       "result": "/SF/Weapons/Melee/TwoHand/GarrenPolearm/GarrenPolearmMeleeWeapon",
       "rarity": "RARE",
-      "fragments": 2,
+      "fragments": 3,
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -4402,7 +4500,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 1000,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -4437,11 +4535,11 @@
       "kind": "Weapons",
       "result": "/SF/Weapons/Ranged/TwoHand/GrandFatherBow/GrandFatherBowRangedMeleeWeapon",
       "rarity": "UNCOMMON",
-      "fragments": 3,
+      "fragments": 2,
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -4481,7 +4579,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Inorganics/CorruptOnyxResource",
@@ -4517,29 +4615,29 @@
       "kind": "Weapons",
       "result": "/SF/Weapons/Melee/TwoHand/InquisitorMace/InquisitorMaceMeleeWeapon",
       "rarity": "UNCOMMON",
-      "fragments": 2,
+      "fragments": 3,
       "consumed": true,
       "gives": 1,
-      "dracs": 2500,
-      "seconds": 36000,
+      "dracs": 3500,
+      "seconds": 28800,
       "ingredients": [
         {
-          "type": "/SF/Types/PickUps/Resources/Holiday/PumpkinSeedResource",
-          "name": "Wintersquash Seed",
-          "count": 75
+          "type": "/SF/Types/PickUps/Resources/Inorganics/SilistytResource",
+          "name": "Silistyt",
+          "count": 15
+        },
+        {
+          "type": "/SF/Types/PickUps/Resources/Inorganics/PetrifiedIchorResource",
+          "name": "Petrified Ichor",
+          "count": 6
         },
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
           "name": "Scrap Steel",
-          "count": 20
-        },
-        {
-          "type": "/SF/Types/PickUps/Resources/Organics/KnotwoodPlanksResource",
-          "name": "Knotwood",
-          "count": 20
+          "count": 25
         }
       ],
-      "desc": "The ruling mace of Inquisitor Galsar.\n\nAn ichorous bludgeon for shining the eyes of those who would forsake the Ode'n family. Creance has dolled judgment upon countless fallen Tempest soldiers. Like a drum to the ever-beating spellsong, it struck you from skytower to roiling salz. \n\nWield it in vengeance, against the family you so disgraced.",
+      "desc": "The ruling mace of Inquisitor Galsar.\n\nAn ichorous bludgeon for shining the eyes of those who would forsake the Ode'n family. Creance has doled judgment upon countless fallen Tempest soldiers. Like a drum to the ever-beating spellsong, it struck you from skytower to roiling salz. \n\nWield it in vengeance, against the family you so disgraced.",
       "icon": "img/game/storeitems-weapons-inquisitormace.png",
       "slot": "Primary",
       "scaling": [
@@ -4559,7 +4657,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Inorganics/SilistytResource",
@@ -4599,7 +4697,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -4638,7 +4736,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Inorganics/SilistytResource",
@@ -4676,7 +4774,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -4715,7 +4813,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -4755,7 +4853,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -4795,7 +4893,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Holiday/PumpkinSeedResource",
@@ -4829,11 +4927,11 @@
       "kind": "Weapons",
       "result": "/SF/Weapons/Melee/OneHand/SeedRapier/SeedRapierMeleeWeapon",
       "rarity": "UNCOMMON",
-      "fragments": 1,
+      "fragments": 2,
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -4871,7 +4969,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Inorganics/OdeGraphiteResource",
@@ -4907,11 +5005,11 @@
       "kind": "Weapons",
       "result": "/SF/Weapons/Melee/OneHand/SinecureHammerAndBoard/SinecureHammerAndBoardMeleeWeapon",
       "rarity": "UNCOMMON",
-      "fragments": 1,
+      "fragments": 2,
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -4949,7 +5047,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Inorganics/CorruptOnyxResource",
@@ -4987,7 +5085,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -5026,7 +5124,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -5065,7 +5163,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -5103,7 +5201,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -5142,7 +5240,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -5182,7 +5280,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -5221,7 +5319,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Inorganics/OdeGraphiteResource",
@@ -5249,6 +5347,45 @@
         "Courage": 12
       }
     },
+    "/SF/Types/Recipes/Weapons/Ranged/Blueprints/ThawtideBowRangedMeleeWeaponBlueprint": {
+      "name": "Fletchnockt-X",
+      "station": "Blacksmith",
+      "kind": "Weapons",
+      "result": "/SF/Weapons/Ranged/TwoHand/ThawtideBow/ThawtideBowRangedMeleeWeapon",
+      "rarity": "UNCOMMON",
+      "fragments": 2,
+      "consumed": true,
+      "gives": 1,
+      "dracs": 2500,
+      "seconds": 14400,
+      "ingredients": [
+        {
+          "type": "/SF/Types/PickUps/Resources/Organics/WhispPlanksResource",
+          "name": "Whisprig",
+          "count": 25
+        },
+        {
+          "type": "/SF/Types/PickUps/Resources/Organics/KnotwoodPlanksResource",
+          "name": "Knotwood",
+          "count": 25
+        },
+        {
+          "type": "/SF/Types/PickUps/Resources/Organics/SapphelineResource",
+          "name": "Sappheline",
+          "count": 8
+        }
+      ],
+      "desc": "An Ode’n imitation of Dendrit tradition. \n\nFletchnockt-X is modelled after a traditional Thawtide hunter’s bow. ‘Twas once a Longnight rite to call the Carnivals to roost with whistling arrow. To carve one’s bow from fallen pine. Now, the very same design be mould-cast in starforges above. Not to guide Thawtide’s red birds, but to force them into Squawker’s snare. Nock this fowl fletching in retaliation.",
+      "icon": "img/game/storeitems-weapons-thawtidebow.png",
+      "slot": "Primary",
+      "scaling": [
+        "Grace",
+        "Spirit"
+      ],
+      "requires": {
+        "Grace": 12
+      }
+    },
     "/SF/Types/Recipes/Weapons/SecondaryDaggerMeleeWeaponBlueprint": {
       "name": "Nettle",
       "station": "Blacksmith",
@@ -5259,7 +5396,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 1500,
-      "seconds": 14400,
+      "seconds": 0,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -5294,7 +5431,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -5333,7 +5470,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -5373,7 +5510,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -5412,7 +5549,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 1500,
-      "seconds": 14400,
+      "seconds": 0,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -5447,7 +5584,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -5487,7 +5624,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -5526,7 +5663,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 3500,
-      "seconds": 72000,
+      "seconds": 28800,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapBrassResource",
@@ -5566,7 +5703,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -5605,7 +5742,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -5643,7 +5780,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -5681,7 +5818,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -5719,7 +5856,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -5757,7 +5894,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 1500,
-      "seconds": 14400,
+      "seconds": 0,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -5792,7 +5929,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapSteelResource",
@@ -5831,7 +5968,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 1500,
-      "seconds": 14400,
+      "seconds": 0,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -5866,7 +6003,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 1500,
-      "seconds": 14400,
+      "seconds": 0,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/ScrapMetals/ScrapIronResource",
@@ -5901,7 +6038,7 @@
       "consumed": true,
       "gives": 1,
       "dracs": 2500,
-      "seconds": 36000,
+      "seconds": 14400,
       "ingredients": [
         {
           "type": "/SF/Types/PickUps/Resources/Inorganics/CorruptOnyxResource",
@@ -5931,6 +6068,13 @@
     }
   },
   "otherCrafts": {
+    "/SF/Types/Recipes/Capes/SinecureTieredCapeBlueprint": {
+      "name": "Sinecure Cloak",
+      "kind": null,
+      "result": "/SF/Upgrades/Skins/Capes/SinecureTieredCape",
+      "seconds": 43200,
+      "icon": "img/game/storeitems-capes-sinecuretieredcape.png"
+    },
     "/SF/Types/Recipes/Holiday/FemaleCardinalBlueprint": {
       "name": "Lady Cardinal",
       "kind": null,
@@ -5956,112 +6100,119 @@
       "name": "Sproutfolk Seed",
       "kind": "Talismans",
       "result": "/SF/Upgrades/Skins/Totem/FeyHubTotem",
-      "seconds": 86400,
+      "seconds": 43200,
       "icon": "img/game/storeitems-totems-alcaschildrentotem.png"
     },
     "/SF/Types/Recipes/Totems/AlcasChildrenTotemUpgradedBlueprint": {
       "name": "Sproutfolk Shoot",
       "kind": "Talismans",
       "result": "/SF/Upgrades/Skins/Totem/FeyHubUpgradedTotem",
-      "seconds": 86400,
+      "seconds": 43200,
       "icon": "img/game/storeitems-totems-alcaschildrentotem.png"
     },
     "/SF/Types/Recipes/Totems/CardinalTotemBlueprint": {
       "name": "Cardinal Charm",
       "kind": "Talismans",
       "result": "/SF/Upgrades/Skins/Totem/CardinalTotem",
-      "seconds": 86400,
+      "seconds": 43200,
       "icon": "img/game/storeitems-totems-cardinaltalisman.png"
     },
     "/SF/Types/Recipes/Totems/CircadeTotemBlueprint": {
       "name": "Triune Talisman",
       "kind": "Talismans",
       "result": "/SF/Upgrades/Skins/Totem/CircadeCompleteTotem",
-      "seconds": 86400,
+      "seconds": 43200,
       "icon": "img/game/storeitems-totems-ghostofcircadecombined.png"
     },
     "/SF/Types/Recipes/Totems/CogahCorruptedTalismanBlueprint": {
       "name": "The Cogah Grod",
       "kind": "Talismans",
       "result": "/SF/Upgrades/Skins/Totem/CogahCorruptedTotem",
-      "seconds": 86400,
+      "seconds": 43200,
       "icon": "img/game/storeitems-totems-corruptedtalisman.png"
     },
     "/SF/Types/Recipes/Totems/CogahCreatureTalismanBlueprint": {
       "name": "The Cogah Creutair",
       "kind": "Talismans",
       "result": "/SF/Upgrades/Skins/Totem/CogahCreatureTotem",
-      "seconds": 86400,
+      "seconds": 43200,
       "icon": "img/game/storeitems-totems-creaturetalisman.png"
     },
     "/SF/Types/Recipes/Totems/CogahHumanTalismanBlueprint": {
       "name": "The Cogah Lorcaan",
       "kind": "Talismans",
       "result": "/SF/Upgrades/Skins/Totem/CogahHumanTotem",
-      "seconds": 86400,
+      "seconds": 43200,
       "icon": "img/game/storeitems-totems-humanoidtalisman.png"
     },
     "/SF/Types/Recipes/Totems/IchorousTotemBlueprint": {
       "name": "Wazzard's Wish",
       "kind": "Talismans",
       "result": "/SF/Upgrades/Skins/Totem/IchorousTotem",
-      "seconds": 86400,
+      "seconds": 43200,
       "icon": "img/game/storeitems-totems-ichoroustotem.png"
     },
     "/SF/Types/Recipes/Totems/KithOfKingsTotemBlueprint": {
       "name": "Medallion of Mora",
       "kind": "Talismans",
       "result": "/SF/Upgrades/Skins/Totem/ChampionHubTotem",
-      "seconds": 86400,
+      "seconds": 43200,
       "icon": "img/game/storeitems-totems-kithofkingstotem.png"
     },
     "/SF/Types/Recipes/Totems/KithOfKingsTotemUpgradedBlueprint": {
       "name": "Molten Mora",
       "kind": "Talismans",
       "result": "/SF/Upgrades/Skins/Totem/ChampionHubUpgradedTotem",
-      "seconds": 86400,
+      "seconds": 43200,
       "icon": "img/game/storeitems-totems-kithofkingstotem.png"
     },
     "/SF/Types/Recipes/Totems/OdeSoulBoonTotemBlueprint": {
       "name": "Synod's Bell Jar",
       "kind": "Talismans",
       "result": "/SF/Upgrades/Skins/Totem/OdeSoulBoonTotem",
-      "seconds": 86400,
+      "seconds": 43200,
       "icon": "img/game/storeitems-totems-odesoulboontotem.png"
     },
     "/SF/Types/Recipes/Totems/OrengalIdolTotemBlueprint": {
       "name": "Direskull",
       "kind": "Talismans",
       "result": "/SF/Upgrades/Skins/Totem/OrengalIdolTotem",
-      "seconds": 86400,
+      "seconds": 43200,
       "icon": "img/game/storeitems-totems-orengalltotem.png"
     },
     "/SF/Types/Recipes/Totems/OrengalSoulBoonTotemBlueprint": {
       "name": "Orengall's Fang",
       "kind": "Talismans",
       "result": "/SF/Upgrades/Skins/Totem/OrengalSoulBoonTotem",
-      "seconds": 86400,
+      "seconds": 43200,
       "icon": "img/game/storeitems-totems-orengallsoulboon.png"
     },
     "/SF/Types/Recipes/Totems/SilentRoseTotemBlueprint": {
       "name": "Rose's Bodkin",
       "kind": "Talismans",
       "result": "/SF/Upgrades/Skins/Totem/SilentRoseHubTotem",
-      "seconds": 86400,
+      "seconds": 43200,
       "icon": "img/game/storeitems-totems-silentrosetotem.png"
     },
     "/SF/Types/Recipes/Totems/SilentRoseTotemUpgradedBlueprint": {
       "name": "Bloomin' Bodkin",
       "kind": "Talismans",
       "result": "/SF/Upgrades/Skins/Totem/SilentRoseHubUpgradedTotem",
-      "seconds": 86400,
+      "seconds": 43200,
       "icon": "img/game/storeitems-totems-silentrosetotem.png"
+    },
+    "/SF/Types/Recipes/Totems/ThawTideTotemBlueprint": {
+      "name": "Slumbersun Ornament",
+      "kind": "Talismans",
+      "result": "/SF/Upgrades/Skins/Totem/ThawtideTotem",
+      "seconds": 43200,
+      "icon": "img/game/storeitems-totems-thawtidetotem.png"
     },
     "/SF/Types/Recipes/Totems/WovenTotemBlueprint": {
       "name": "Incubu",
       "kind": "Talismans",
       "result": "/SF/Upgrades/Skins/Totem/WovenTotem",
-      "seconds": 86400,
+      "seconds": 43200,
       "icon": "img/game/storeitems-totems-bitastalisman.png"
     }
   }

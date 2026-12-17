@@ -37,6 +37,12 @@ describe("request ledger", () => {
     expect(raw).not.toContain("accountId");
   });
 
+  it("keeps the few words DE turns a request down with, but not a whole error page", async () => {
+    await tracked("inventory", fake(409, "Log-in expired for 0123456789abcdef01234567\n"))("https://example.invalid/");
+    await tracked("profile", fake(403, `<html>${"x".repeat(200)}</html>`))("https://example.invalid/");
+    expect((await readRequests()).map((e) => e.reply ?? null)).toEqual(["Log-in expired for …", null]);
+  });
+
   it("records network errors too", async () => {
     const failing = (async () => {
       throw new Error("ECONNRESET");

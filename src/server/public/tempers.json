@@ -17,8 +17,10 @@
       "Duhk Halic",
       "Espadarte",
       "Esthelle",
+      "Faider's Crook",
       "Falx",
       "Farilwyd",
+      "Fletchnockt-X",
       "Fulkrom",
       "Gathannan",
       "Goody's Edge",
@@ -66,6 +68,7 @@
       "Vetch",
       "Virdigris",
       "Vrusht-IX",
+      "Vylleis-I",
       "Witan",
       "Wreath",
       "Wulder"
@@ -121,6 +124,7 @@
           "Vetch",
           "Virdigris",
           "Vrusht-IX",
+          "Vylleis-I",
           "Witan",
           "Wreath",
           "Wulder"
@@ -136,6 +140,8 @@
           "Basker's Wrest",
           "Blitzel",
           "Esthelle",
+          "Faider's Crook",
+          "Fletchnockt-X",
           "Gwylen",
           "Gystalt",
           "Juniper",
@@ -206,6 +212,7 @@
       "Vetch",
       "Virdigris",
       "Vrusht-IX",
+      "Vylleis-I",
       "Witan",
       "Wreath",
       "Wulder"
@@ -237,8 +244,10 @@
       "Duhk Halic",
       "Espadarte",
       "Esthelle",
+      "Faider's Crook",
       "Falx",
       "Farilwyd",
+      "Fletchnockt-X",
       "Fulkrom",
       "Gathannan",
       "Goody's Edge",
@@ -286,6 +295,7 @@
       "Vetch",
       "Virdigris",
       "Vrusht-IX",
+      "Vylleis-I",
       "Witan",
       "Wreath",
       "Wulder"
@@ -378,6 +388,7 @@
     "weapons": [
       "Avex",
       "Blitzel",
+      "Fletchnockt-X",
       "Juniper",
       "Maestro",
       "The Starling",
@@ -408,6 +419,7 @@
       "Duhk Halic",
       "Espadarte",
       "Esthelle",
+      "Faider's Crook",
       "Falx",
       "Farilwyd",
       "Fulkrom",
@@ -450,6 +462,7 @@
       "Vetch",
       "Virdigris",
       "Vrusht-IX",
+      "Vylleis-I",
       "Witan",
       "Wreath",
       "Wulder"
@@ -481,8 +494,10 @@
       "Duhk Halic",
       "Espadarte",
       "Esthelle",
+      "Faider's Crook",
       "Falx",
       "Farilwyd",
+      "Fletchnockt-X",
       "Fulkrom",
       "Gathannan",
       "Goody's Edge",
@@ -530,6 +545,7 @@
       "Vetch",
       "Virdigris",
       "Vrusht-IX",
+      "Vylleis-I",
       "Witan",
       "Wreath",
       "Wulder"
@@ -554,7 +570,9 @@
       "Dewelion",
       "Dhrullai",
       "Espadarte",
+      "Faider's Crook",
       "Falx",
+      "Fletchnockt-X",
       "Gwylen",
       "Gystalt",
       "Igne Mora",
@@ -641,6 +659,7 @@
     "weapons": [
       "Basker's Wrest",
       "Esthelle",
+      "Faider's Crook",
       "Gwylen",
       "Gystalt",
       "Odiac",
@@ -667,6 +686,7 @@
       "Basker's Wrest",
       "Bog & Myrtle",
       "Clivers",
+      "Fletchnockt-X",
       "Gwylen",
       "Igne Mora",
       "Maestro",
@@ -699,6 +719,7 @@
       "Basker's Wrest",
       "Bog & Myrtle",
       "Clivers",
+      "Fletchnockt-X",
       "Gwylen",
       "Igne Mora",
       "Maestro",
@@ -790,6 +811,7 @@
       "Duhk Halic",
       "Espadarte",
       "Esthelle",
+      "Faider's Crook",
       "Falx",
       "Farilwyd",
       "Fulkrom",
@@ -835,6 +857,7 @@
       "Vetch",
       "Virdigris",
       "Vrusht-IX",
+      "Vylleis-I",
       "Witan",
       "Wreath",
       "Wulder"
@@ -856,6 +879,7 @@
     "weapons": [
       "Basker's Wrest",
       "Esthelle",
+      "Faider's Crook",
       "Gwylen",
       "Gystalt",
       "Odiac",
@@ -960,6 +984,7 @@
     "weapons": [
       "Basker's Wrest",
       "Esthelle",
+      "Faider's Crook",
       "Gwylen",
       "Gystalt",
       "Odiac",
@@ -1002,6 +1027,7 @@
       "Vasp-IV",
       "Veilk",
       "Vrusht-IX",
+      "Vylleis-I",
       "Wreath"
     ],
     "stats": [
@@ -1066,6 +1092,7 @@
       "Vetch",
       "Virdigris",
       "Vrusht-IX",
+      "Vylleis-I",
       "Witan",
       "Wreath",
       "Wulder"
@@ -1086,6 +1113,7 @@
     "weapons": [
       "Basker's Wrest",
       "Esthelle",
+      "Faider's Crook",
       "Gwylen",
       "Gystalt",
       "Odiac",
@@ -1110,6 +1138,7 @@
     "weapons": [
       "Avex",
       "Blitzel",
+      "Fletchnockt-X",
       "Juniper",
       "Maestro",
       "The Starling",
@@ -1131,6 +1160,7 @@
     "weapons": [
       "Basker's Wrest",
       "Esthelle",
+      "Faider's Crook",
       "Gwylen",
       "Gystalt",
       "Odiac",
@@ -1256,6 +1286,7 @@
       "Creance",
       "Dhrullai",
       "Duhk Halic",
+      "Faider's Crook",
       "Falx",
       "Grinn",
       "Gystalt",
@@ -1272,7 +1303,8 @@
       "Unsula",
       "Vasp-IV",
       "Veilk",
-      "Vrusht-IX"
+      "Vrusht-IX",
+      "Vylleis-I"
     ],
     "stats": [
       {
@@ -1294,6 +1326,7 @@
       "Creance",
       "Dhrullai",
       "Duhk Halic",
+      "Faider's Crook",
       "Falx",
       "Grinn",
       "Gystalt",
@@ -1310,7 +1343,8 @@
       "Unsula",
       "Vasp-IV",
       "Veilk",
-      "Vrusht-IX"
+      "Vrusht-IX",
+      "Vylleis-I"
     ],
     "stats": [
       {
@@ -1332,6 +1366,7 @@
       "Creance",
       "Dhrullai",
       "Duhk Halic",
+      "Faider's Crook",
       "Falx",
       "Grinn",
       "Gystalt",
@@ -1348,7 +1383,8 @@
       "Unsula",
       "Vasp-IV",
       "Veilk",
-      "Vrusht-IX"
+      "Vrusht-IX",
+      "Vylleis-I"
     ],
     "stats": [
       {
@@ -1373,6 +1409,7 @@
       "Dhrullai",
       "Espadarte",
       "Falx",
+      "Fletchnockt-X",
       "Goody's Edge",
       "Grimana",
       "Grinn",
@@ -1415,6 +1452,7 @@
           "Dewelion",
           "Dhrullai",
           "Falx",
+          "Fletchnockt-X",
           "Goody's Edge",
           "Grimana",
           "Grinn",
@@ -1472,6 +1510,7 @@
       "Espadarte",
       "Falx",
       "Farilwyd",
+      "Fletchnockt-X",
       "Fulkrom",
       "Gathannan",
       "Goody's Edge",
@@ -1512,6 +1551,7 @@
       "Vetch",
       "Virdigris",
       "Vrusht-IX",
+      "Vylleis-I",
       "Witan",
       "Wreath",
       "Wulder"
@@ -1532,6 +1572,7 @@
     "weapons": [
       "Avex",
       "Blitzel",
+      "Fletchnockt-X",
       "Juniper",
       "Maestro",
       "The Starling",
@@ -1563,6 +1604,7 @@
       "Duhk Halic",
       "Espadarte",
       "Esthelle",
+      "Faider's Crook",
       "Falx",
       "Farilwyd",
       "Fulkrom",
@@ -1608,6 +1650,7 @@
       "Vetch",
       "Virdigris",
       "Vrusht-IX",
+      "Vylleis-I",
       "Witan",
       "Wreath",
       "Wulder"
@@ -1663,6 +1706,7 @@
           "Vetch",
           "Virdigris",
           "Vrusht-IX",
+          "Vylleis-I",
           "Witan",
           "Wreath",
           "Wulder"
@@ -1676,6 +1720,7 @@
         "weapons": [
           "Basker's Wrest",
           "Esthelle",
+          "Faider's Crook",
           "Gwylen",
           "Gystalt",
           "Odiac",
@@ -1702,7 +1747,9 @@
       "Creance",
       "Duhk Halic",
       "Esthelle",
+      "Faider's Crook",
       "Farilwyd",
+      "Fletchnockt-X",
       "Fulkrom",
       "Gathannan",
       "Gwylen",
@@ -1729,6 +1776,7 @@
       "Vasp-IV",
       "Veilk",
       "Vrusht-IX",
+      "Vylleis-I",
       "Wreath"
     ],
     "stats": [
@@ -1758,8 +1806,10 @@
       "Duhk Halic",
       "Espadarte",
       "Esthelle",
+      "Faider's Crook",
       "Falx",
       "Farilwyd",
+      "Fletchnockt-X",
       "Fulkrom",
       "Gathannan",
       "Goody's Edge",
@@ -1807,6 +1857,7 @@
       "Vetch",
       "Virdigris",
       "Vrusht-IX",
+      "Vylleis-I",
       "Witan",
       "Wreath",
       "Wulder"
@@ -1828,6 +1879,7 @@
           "Duhk Halic",
           "Espadarte",
           "Esthelle",
+          "Faider's Crook",
           "Falx",
           "Farilwyd",
           "Fulkrom",
@@ -1873,6 +1925,7 @@
           "Vetch",
           "Virdigris",
           "Vrusht-IX",
+          "Vylleis-I",
           "Witan",
           "Wreath",
           "Wulder"
@@ -1885,6 +1938,7 @@
         "weapons": [
           "Avex",
           "Blitzel",
+          "Fletchnockt-X",
           "Juniper",
           "Maestro",
           "The Starling",
@@ -1942,6 +1996,7 @@
       "Vetch",
       "Virdigris",
       "Vrusht-IX",
+      "Vylleis-I",
       "Witan",
       "Wreath",
       "Wulder"

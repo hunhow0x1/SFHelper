@@ -89,7 +89,8 @@ export function parseChunk(buf: Buffer): Chunk {
     return r >>> 0;
   };
   const version = u8();
-  if (version < 3 || version > 6) throw new Error(`unsupported script version ${version}`);
+  // 17.5 compiles about 40% of its scripts as version 9; the layout is the same.
+  if (version < 3 || version > 9) throw new Error(`unsupported script version ${version}`);
   const types = version >= 4 ? u8() : 0;
   const strings = Array.from({ length: varint() }, () => {
     const n = varint();

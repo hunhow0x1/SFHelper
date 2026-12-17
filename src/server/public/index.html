@@ -3169,18 +3169,20 @@
 
       let LAST_PETS = null;
       const PUP_STATS = ["Guard", "Speed", "Stamina", "Search", "Support"];
-      const PUP_ENERGY_RATE = 0.008888888888888889;
-      const PUP_SUMMON_SHARE = 0.8;
       const pupWhen = (ms) => (new Date(ms).toDateString() === new Date().toDateString() ? clockTime(ms) : `${shortDate(ms)}, ${clockTime(ms)}`);
-      function pupEnergyHtml(p, label, max) {
+      // The limits come with the game's data: full Energy, the share of it that
+      // comes back per hour of rest, and the share a worn-out pup needs.
+      function pupEnergyHtml(p, label, limits) {
         if (!p.energySavedAt) return "";
         const now = Date.now();
-        const after = (energy) => p.energySavedAt + Math.max(0, (energy - p.energy) / PUP_ENERGY_RATE) * 1000;
+        const max = limits.energy || 200;
+        const perMs = ((limits.restPerHour || 0.2) * max) / 3600000;
+        const after = (energy) => p.energySavedAt + Math.max(0, (energy - p.energy) / perMs);
         if (!p.needsRest) {
-          return `<div class="pupsub"><span class="k">${escHtml(label)}</span>${Math.round((p.energy / max) * 100)}%<span class="pupnote"> when last saved, ${pupWhen(p.energySavedAt)}</span></div>`;
+          return `<div class="pupsub"><span class="k">${escHtml(label)}</span>${Math.round(Math.min(1, p.energy / max) * 100)}%<span class="pupnote"> when last saved, ${pupWhen(p.energySavedAt)}</span></div>`;
         }
-        const pct = Math.floor((Math.min(max, p.energy + (Math.max(0, now - p.energySavedAt) / 1000) * PUP_ENERGY_RATE) / max) * 100);
-        const ready = after(PUP_SUMMON_SHARE * max);
+        const pct = Math.floor((Math.min(max, p.energy + Math.max(0, now - p.energySavedAt) * perMs) / max) * 100);
+        const ready = after((limits.summonAt || 0.8) * max);
         const full = after(max);
         const state = ready > now ? `Resting · can be summoned at ${clockTime(ready)}, ${timeLeft(ready - now)} left` : "Rested enough to summon";
         return `<div class="row puptrain"><span class="label">${escHtml(label)}</span><span class="val">${pct}%</span><span class="bar"><i style="width:${pct}%"></i></span></div>` +
@@ -3213,7 +3215,7 @@
           const training = max
             ? `<div class="row puptrain"><span class="label">${escHtml(labels.training || "Training")}</span><span class="val">${done ? `<span class="mx">${escHtml(labels.trainingComplete || "")}</span>` : `${trained} / ${max}`}</span><span class="bar"><i style="width:${Math.round(Math.min(1, trained / max) * 100)}%"></i></span></div>`
             : "";
-          const energy = pupEnergyHtml(p, labels.energy || "Energy", limits.energy || 150);
+          const energy = pupEnergyHtml(p, labels.energy || "Energy", limits);
           const stats = PUP_STATS.filter((s) => (P.stats || {})[s]).map((s) => {
             const lvl = Math.min(maxSkill, p.skills[s] || 0);
             const paws = Array.from({ length: maxSkill }, (_, i) => `<i${i < lvl ? ' class="on"' : ""}></i>`).join("");
@@ -4057,7 +4059,7 @@
       const TOTEM_SORTS = [["name", "Name"], ["rank", "Rank"], ["virtue", "Virtue"], ["grip", "Grip"], ["animal", "Totem type"], ["trigger", "Trigger"]];
       const VIRTUES = ["Courage", "Grace", "Spirit"];
       const GRIPS = ["Universal", "Bow", "Flyblade", "Heavy", "Long Blade", "Magick", "Polearm", "Shield", "Short Blade"];
-      const ANIMALS = ["Beaver", "Duck", "Fawn", "Rabbit", "Rat", "Squirrel"];
+      const ANIMALS = ["Beaver", "Duck", "Fawn", "Hedgehog", "Porcupine", "Rabbit", "Rat", "Squirrel"];
       const TRIGGER_LABEL = { "Runes (Passive)": "Passive", "Rune Activation": "Rune Cast", "Pull Smite": "Pull Smite", "Smite Proc": "Smite" };
       const TRIGGERS = ["Passive", "Rune Cast", "Pull Smite", "Smite"];
       const virtueIcon = (v) => `img/game/virtue-${v.toLowerCase()}.png`;

@@ -14,10 +14,13 @@ export interface RequestEntry {
   attempt?: number;
   of?: number;
   server?: string;
+  reply?: string;
   error?: string;
 }
 
 const KEEP_MS = 30 * 24 * 3600_000;
+// DE turns a request down with a few words; a longer body is a web page.
+const MAX_REPLY = 80;
 const NO_BODY = new Set([101, 204, 205, 304]);
 
 const ledgerPath = () => appFile("requests.log");
@@ -53,6 +56,7 @@ export function tracked(kind: RequestKind, fetchImpl: typeof fetch = fetch, extr
       bytes: Buffer.byteLength(text),
       ...(response.ok && (trimmed === "" || trimmed === "{}") ? { empty: true } : {}),
       ...(server ? { server } : {}),
+      ...(!response.ok && trimmed && trimmed.length <= MAX_REPLY ? { reply: trimmed.replace(/[0-9a-f]{16,}/gi, "…") } : {}),
     });
     return new Response(NO_BODY.has(response.status) ? null : text, { status: response.status, statusText: response.statusText, headers: response.headers });
   }) as typeof fetch;

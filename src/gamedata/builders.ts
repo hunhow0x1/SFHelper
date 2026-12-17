@@ -80,7 +80,8 @@ export interface PetText {
   temperaments: Record<string, string>;
   stats: Record<string, string>;
   labels: Record<string, string>;
-  limits: { training: number; skill: number; meals: number; snacks: number; energy: number } | null;
+  // restPerHour and summonAt are shares of the pup's full Energy (0.2 = 20%).
+  limits: { training: number; skill: number; meals: number; snacks: number; energy: number; restPerHour?: number; summonAt?: number } | null;
 }
 
 const PET_LABELS: Record<string, string> = {
@@ -113,6 +114,11 @@ export function buildPetText(dict: Dict, texts: string[]): PetText {
         snacks: Number(field(t, "SnackOverfed")) || 0,
         energy: Number(field(t, "MaxEnergy")) || 0,
       };
+      const share = (key: string) => Number(Number(field(t, key)).toFixed(4)) || 0;
+      const restPerHour = share("RestingEnergyRatePercentPerHour");
+      const summonAt = share("EnergyNeedsRestThresholdPercent");
+      if (restPerHour > 0) limits.restPerHour = restPerHour;
+      if (summonAt > 0) limits.summonAt = summonAt;
     }
   }
   for (const key of Object.keys(dict)) {
@@ -264,6 +270,12 @@ const ENEMY_RECORD_NAMES: Record<string, string> = {
   WanderingGhostSoldierAvatar: "WanderingGhostKnightAvatarName",
   MockeryWoodWomanAvatar: "MockeryWoodWomanCasterAvatarName",
   MeleeHeavyNightAvatar: "SinecureKnightAvatarName",
+  SinecureHunterBowAvatar: "RangedHunterAvatarName",
+  SinecureHunterBowAvatarElite: "RangedHunterEliteAvatarName",
+  SinecureHunterBowAvatarSubBossProc: "RangedHunterSubbossAvatarName",
+  SinecureHunterBowAvatarSubBossSiege: "RangedHunterSubBossSiegeAvatarName",
+  SinecureHunterLocksuitAvatar: "MeleeHunterLocksuitAvatarName",
+  FaiderFowlSubBossAvatar: "/SF/Language/Characters/FaiderFowl",
 };
 
 // Enemy types from earlier builds that profiles still report kills for. They
@@ -312,9 +324,9 @@ export function buildEnemies(dict: Dict, tree: TypeTree): EnemyData {
   const CODEX = "/SF/Language/Codex/";
   const TITLES = "/SF/Language/Titles/";
   const CHARACTERS = "/SF/Language/Characters/";
-  for (const [leaf, key] of Object.entries(ENEMY_RECORD_NAMES)) add(leaf, dict[CODEX + key]);
+  for (const [leaf, key] of Object.entries(ENEMY_RECORD_NAMES)) add(leaf, dict[key.startsWith("/") ? key : CODEX + key]);
   for (const [k, v] of Object.entries(dict)) {
-    if (k.startsWith(CODEX) && k.endsWith("AvatarName")) add(k.slice(CODEX.length, -"Name".length), v);
+    if (k.startsWith(CODEX) && /Avatar\w*Name$/.test(k)) add(k.slice(CODEX.length, -"Name".length), v);
   }
   for (const [k, v] of Object.entries(dict)) {
     if (!k.startsWith(TITLES) || !k.endsWith("AvatarKillTitle_Req")) continue;
@@ -328,7 +340,7 @@ export function buildEnemies(dict: Dict, tree: TypeTree): EnemyData {
     if (enemyLeaves.has(leaf.toLowerCase())) add(leaf, v);
   }
   for (const leaf of Object.keys(parents)) {
-    if (!leaf.endsWith("Avatar") || leaf.toLowerCase() in names) continue;
+    if (!leaf.includes("Avatar") || leaf.toLowerCase() in names) continue;
     const name = byWords.get(wordKey(leaf));
     if (name) names[leaf.toLowerCase()] = name;
   }
@@ -346,8 +358,10 @@ export function buildEnemies(dict: Dict, tree: TypeTree): EnemyData {
   return { names: sortedKeys(names), parents: sortedKeys(parents) };
 }
 
+// The same words in any order and casing: 17.5 writes SinecureKnightGreatswordAvatarSubBossProc
+// in the types and SinecureKnightGreatSwordSubBossProcAvatar in the texts.
 const wordKey = (leaf: string): string =>
-  (leaf.replace(/SubBoss/g, "Subboss").match(/[A-Z][a-z0-9]*|[a-z0-9]+/g) ?? []).map((w) => w.toLowerCase()).sort().join(" ");
+  (leaf.replace(/SubBoss/g, "Subboss").replace(/GreatSword/g, "Greatsword").match(/[A-Z][a-z0-9]*|[a-z0-9]+/g) ?? []).map((w) => w.toLowerCase()).sort().join(" ");
 
 export interface LocationDef {
   name: string;
@@ -1123,7 +1137,9 @@ export function buildArmour(dict: Dict, texts: string[], previous: Record<string
     const requires = !req ? {} : typeof req.virtue === "string" ? { [req.virtue]: Number(req.value) } : (req as Record<string, number>);
     return { ...e, requires, attunements: e.attunements ?? none };
   };
-  const out: Record<string, ArmourEntry> = Object.fromEntries(Object.entries(previous ?? {}).map(([k, e]) => [k, older(e)]));
+  // A piece the game has renamed would otherwise stay listed under both names.
+  const texted = new Set(Object.values(dict).map((v) => (typeof v === "string" ? v.trim() : "")));
+  const out: Record<string, ArmourEntry> = Object.fromEntries(Object.entries(previous ?? {}).filter(([k]) => texted.has(k)).map(([k, e]) => [k, older(e)]));
   for (const p of pieces) {
     const group = byStem.get(armourStem(p.type)) ?? [];
     const common = group.length > 1 ? setWords(group[0]!).filter((w) => !["of", "The", "Mask"].includes(w) && group.every((n) => setWords(n).includes(w))) : [];
@@ -1581,6 +1597,18 @@ export interface TotemEntry {
   grip: string[][];
 }
 
+// What sets a Totem off, from the condition in its record. Only for Totems the
+// previous list has no trigger for: the condition doesn't tell per-Rune-Charge
+// bonuses from Pull Smite effects, so the known ones keep theirs.
+function totemTrigger(def: string): string {
+  const condition = /ConditionalUpgrades=\{\s*\S*\/(\w+)/.exec(def)?.[1];
+  if (!condition) return "Runes (Passive)";
+  if (/Soul(Collect|Steal)/.test(condition)) return "Pull Smite";
+  if (/RuneSuccess/.test(condition)) return "Rune Activation";
+  if (/^OnSmite/.test(condition)) return "Smite Proc";
+  return "";
+}
+
 export type GameValues = (type: string, def: string, variant?: number) => Promise<Record<string, string[]> | null>;
 
 export async function buildTotemData(dict: Dict, texts: string[], previous: Record<string, TotemEntry> | null, values: GameValues): Promise<Record<string, TotemEntry>> {
@@ -1601,8 +1629,8 @@ export async function buildTotemData(dict: Dict, texts: string[], previous: Reco
     const prev = previous?.[name];
     out[name] = {
       types: [type],
-      animal: prev?.animal ?? /\/Animals\/(\w+)\.png$/.exec(field(t, "Icon") ?? "")?.[1] ?? "",
-      enhances: prev?.enhances ?? "",
+      animal: prev?.animal ?? /\/Animals\/(\w+?)(?:Spirit)?\.png$/.exec(field(t, "Icon") ?? "")?.[1] ?? "",
+      enhances: prev?.enhances || totemTrigger(def),
       description: localized(dict, field(t, "LocalizeDescTag")) ?? "",
       effect: text.replace(/\|(\w+)\|/g, (_m, k: string) => `$${order.indexOf(k) + 1}`),
       base: order.map((k) => base?.[k] ?? []),

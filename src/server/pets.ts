@@ -3,9 +3,15 @@ import type { GameTimer } from "./timers";
 export const PET_STATS = ["Guard", "Speed", "Stamina", "Search", "Support"] as const;
 export type PetStat = (typeof PET_STATS)[number];
 
-export const PUP_ENERGY_PER_SECOND = 0.008888888888888889;
-export const PUP_SUMMON_SHARE = 0.8;
-export const PUP_MAX_ENERGY = 150;
+// What the game's Wolfpup record held in Preludes 17.5. names.json carries the
+// current numbers; these stand in when it has none. The two shares are of full
+// Energy: 20% comes back per hour of rest, and a worn-out pup needs 80%.
+export interface PupLimits {
+  energy?: number;
+  restPerHour?: number;
+  summonAt?: number;
+}
+export const PUP_LIMITS: Required<PupLimits> = { energy: 200, restPerHour: 0.2, summonAt: 0.8 };
 export const PUP_REST_TAG = "WolfpupRest";
 
 export interface OwnedPet {
@@ -58,21 +64,29 @@ export function parsePets(raw: Record<string, unknown>): OwnedPet[] {
   return pets;
 }
 
-export function pupEnergyAt(p: OwnedPet, now: number, max = PUP_MAX_ENERGY): number {
-  const rested = p.energySavedAt ? Math.max(0, now - p.energySavedAt) / 1000 : 0;
-  return Math.min(max, p.energy + rested * PUP_ENERGY_PER_SECOND);
+const known = (limits?: PupLimits | null): Required<PupLimits> => ({
+  energy: limits?.energy || PUP_LIMITS.energy,
+  restPerHour: limits?.restPerHour || PUP_LIMITS.restPerHour,
+  summonAt: limits?.summonAt || PUP_LIMITS.summonAt,
+});
+
+export function pupEnergyAt(p: OwnedPet, now: number, limits?: PupLimits | null): number {
+  const { energy: max, restPerHour } = known(limits);
+  const rested = p.energySavedAt ? Math.max(0, now - p.energySavedAt) / 3600_000 : 0;
+  return Math.min(max, p.energy + rested * restPerHour * max);
 }
 
-export function pupSummonableAt(p: OwnedPet, max = PUP_MAX_ENERGY): number | null {
+export function pupSummonableAt(p: OwnedPet, limits?: PupLimits | null): number | null {
   if (!p.needsRest || !p.energySavedAt) return null;
-  return p.energySavedAt + Math.max(0, (PUP_SUMMON_SHARE * max - p.energy) / PUP_ENERGY_PER_SECOND) * 1000;
+  const { energy: max, restPerHour, summonAt } = known(limits);
+  return p.energySavedAt + Math.round(Math.max(0, (summonAt - p.energy / max) / restPerHour) * 3600_000);
 }
 
-export function pupRestTimers(pets: OwnedPet[], names: Record<string, string> = {}, max = PUP_MAX_ENERGY): GameTimer[] {
+export function pupRestTimers(pets: OwnedPet[], names: Record<string, string> = {}, limits?: PupLimits | null): GameTimer[] {
   return pets.flatMap((p, i) => {
-    const at = pupSummonableAt(p, max);
+    const at = pupSummonableAt(p, limits);
     if (at === null) return [];
     const name = (p.name && names[p.name]) || "Your Wolfpup";
-    return [{ tag: i ? `${PUP_REST_TAG}-${i}` : PUP_REST_TAG, kind: "Wolfpup resting", name, ready: `${name} can be summoned again`, expiry: Math.round(at) }];
+    return [{ tag: i ? `${PUP_REST_TAG}-${i}` : PUP_REST_TAG, kind: "Wolfpup resting", name, ready: `${name} can be summoned again`, expiry: at }];
   });
 }

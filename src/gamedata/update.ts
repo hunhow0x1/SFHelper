@@ -89,7 +89,7 @@ const CURRENCY_ICONS: [string, string][] = [
     [["Bow", "bow"], ["Flyblade", "flyblade"], ["Heavy", "heavy"], ["Longblade", "long-blade"], ["Magick", "magick"],
       ["Polearm", "polearm"], ["Shield", "shield"], ["Shortblade", "short-blade"], ["Universal", "universal"]] as const
   ).map(([leaf, slug]): [string, string] => [`/SF/Interface/Graphics/GripTypes/GripType${leaf}.png`, `img/game/grip-${slug}.png`]),
-  ...(["Beaver", "Duck", "Fawn", "Rat", "Squirrel"] as const).map((a): [string, string] => [`/SF/Interface/Graphics/Animotes/Animals/${a}.png`, `img/game/animal-${a.toLowerCase()}.png`]),
+  ...(["Beaver", "Duck", "Fawn", "Hedgehog", "Porcupine", "Rat", "Squirrel"] as const).map((a): [string, string] => [`/SF/Interface/Graphics/Animotes/Animals/${a}.png`, `img/game/animal-${a.toLowerCase()}.png`]),
   ["/SF/Interface/Graphics/Animotes/Animals/RabbitSpirit.png", "img/game/animal-rabbit.png"],
   // Each Joinery family's lantern, as its items show it.
   ["/SF/Interface/Graphics/StoreItems/Materials/Kintsugi5.png", "img/game/joinery-verite.png"],
@@ -256,6 +256,8 @@ export async function updateGameData(o: UpdateOptions): Promise<UpdateResult> {
     const prev = await previous<UpgradeData>("upgrades.json");
     const upgrades = await buildUpgrades(dict, unique, prev, (path) => icon(path), scriptValues, boosterRecords(texts, tree), kintsugiDefs(texts));
     enough("upgrades", Object.keys(upgrades.runes).length + Object.keys(upgrades.gear).length, prev ? Object.keys(prev.runes).length + Object.keys(prev.gear).length : undefined);
+    const numbered = (u: UpgradeData) => Object.values(u.runes).filter((r) => r.vals).length;
+    enough("runes with numbers", numbered(upgrades), prev ? numbered(prev) : undefined);
     await put("upgrades.json", `${JSON.stringify(upgrades, null, 2)}\n`);
     return `${Object.keys(upgrades.runes).length} runes, ${Object.keys(upgrades.joineries).length} joineries, ${Object.keys(upgrades.gear).length} gear`;
   });
@@ -278,6 +280,8 @@ export async function updateGameData(o: UpdateOptions): Promise<UpdateResult> {
     const prev = await previous<Record<string, TotemEntry>>("totemdata.json");
     const totems = await buildTotemData(dict, unique, prev, scriptValues);
     enough("totems", Object.keys(totems).length, prev ? Object.keys(prev).length : undefined);
+    const numbered = (all: Record<string, TotemEntry>) => Object.values(all).filter((t) => t.base.some((v) => v.length)).length;
+    enough("totems with numbers", numbered(totems), prev ? numbered(prev) : undefined);
     await put("totemdata.json", `${JSON.stringify(totems, null, 2)}\n`);
     return `${Object.keys(totems).length} Totems`;
   });

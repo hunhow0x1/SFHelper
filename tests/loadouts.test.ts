@@ -106,6 +106,12 @@ describe("Pact Arts", () => {
     expect(byTree.get("OdeHunterPactSkillTree")).toEqual(["passiveA", "passiveB"]);
     for (const slots of byTree.values()) expect(slots).toEqual(["passiveA", "passiveB"]);
   });
+
+  it("calls every Pact Art what the game calls it", () => {
+    const read = (name: string) => JSON.parse(readFileSync(join(__dirname, "../src/server/public", name), "utf8")) as Record<string, { name: string }>;
+    const texts = read("pactarttext.json");
+    expect(Object.values(read("pactarts.json")).map((a) => a.name).filter((n) => !(n in texts))).toEqual([]);
+  });
 });
 
 describe("loadout armour", () => {

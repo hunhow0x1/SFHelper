@@ -57,6 +57,11 @@
       "memories": 0,
       "map": true
     },
+    "CryptPigwenMapLoreFragment": {
+      "name": "The Crypt of The Circade",
+      "memories": 0,
+      "map": true
+    },
     "CurlailMinesMapLoreFragment": {
       "name": "Carntyne Colliery",
       "memories": 0,

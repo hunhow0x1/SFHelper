@@ -52,7 +52,7 @@
     "virtue": "Courage"
   },
   "Fey/FeySightInstinctSkill": {
-    "name": "Shrouded",
+    "name": "War Ender",
     "slot": "passiveA",
     "max": 4,
     "tree": "FeySaboteurPactSkillTree"

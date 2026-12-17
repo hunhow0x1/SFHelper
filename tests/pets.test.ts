@@ -56,15 +56,16 @@ describe("the Wolfpup", () => {
     expect(parsePets({})).toEqual([]);
   });
 
-  it("works out energy the way the game does: 32 an hour from the last save, summonable again past 80% after running out", () => {
+  it("works out energy the way the game does: a fifth of full an hour from the last save, summonable again at 80% after running out", () => {
     const [cuan] = parsePets({ KubrowPets: [CUAN] });
     const saved = 1794347873000;
-    expect(pupEnergyAt(cuan!, saved + 1896_000)).toBeCloseTo(16.85, 1);
-    expect(pupEnergyAt(cuan!, saved + 5 * 3600_000)).toBe(150);
-    expect(pupSummonableAt(cuan!)).toBe(saved + 3.75 * 3600_000);
-    expect(pupSummonableAt(cuan!, 100)).toBe(saved + 2.5 * 3600_000);
+    expect(pupEnergyAt(cuan!, saved + 1.5 * 3600_000)).toBeCloseTo(60, 6);
+    expect(pupEnergyAt(cuan!, saved + 6 * 3600_000)).toBe(200);
+    expect(pupSummonableAt(cuan!)).toBe(saved + 4 * 3600_000);
+    expect(pupSummonableAt(cuan!, { energy: 100, restPerHour: 0.32, summonAt: 0.8 })).toBe(saved + 2.5 * 3600_000);
+    expect(pupSummonableAt({ ...cuan!, energy: 100 })).toBe(saved + 1.5 * 3600_000);
     expect(pupRestTimers([cuan!], { "/SF/Language/Quests/OrengallPupName3": "Cuan" })).toEqual([
-      { tag: "WolfpupRest", kind: "Wolfpup resting", name: "Cuan", ready: "Cuan can be summoned again", expiry: saved + 3.75 * 3600_000 },
+      { tag: "WolfpupRest", kind: "Wolfpup resting", name: "Cuan", ready: "Cuan can be summoned again", expiry: saved + 4 * 3600_000 },
     ]);
     const rested = parsePets({ KubrowPets: [{ ...CUAN, Details: { ...CUAN.Details, Energy: 100, NeedsRest: false } }] });
     expect(pupSummonableAt(rested[0]!)).toBeNull();
@@ -84,14 +85,14 @@ describe("the Wolfpup", () => {
     };
     const texts = [
       "AdultPetSuit=WolfAdultPetPlayfulPowerSuit\nDefaultPetStats={\nName=/SF/Language/Quests/OrengallPupName3\nTemperment=TEMPERMENT_PLAYFUL\n}",
-      "DefaultPetStats={\nEnergy=100\n}\nMaxEnergy=100\nMaxBond=5\nMaxMaturity=15\nMaxGuardSkill=5\nMaxSpeedSkill=5\nMaxStaminaSkill=5\nMaxSearchSkill=5\nMaxSupportSkill=5\nMaxMealsToBeOverfed=5\nSnackOverfed=5",
+      "DefaultPetStats={\nEnergy=100\n}\nMaxEnergy=100\nMaxBond=5\nMaxMaturity=15\nMaxGuardSkill=5\nMaxSpeedSkill=5\nMaxStaminaSkill=5\nMaxSearchSkill=5\nMaxSupportSkill=5\nMaxMealsToBeOverfed=5\nSnackOverfed=5\nEnergyNeedsRestThresholdPercent=0.80000001\nRestingEnergyRatePercentPerHour=0.2",
     ];
     expect(buildPetText(dict, texts)).toEqual({
       names: { "/SF/Language/Quests/OrengallPupName3": "Cuan" },
       temperaments: { TEMPERMENT_CURIOUS: "Clever", TEMPERMENT_PLAYFUL: "Playful" },
       stats: { Guard: "Guts", Stamina: "Endurance" },
       labels: { training: "Training", trainingComplete: "Training Complete" },
-      limits: { training: 15, skill: 5, meals: 5, snacks: 5, energy: 100 },
+      limits: { training: 15, skill: 5, meals: 5, snacks: 5, energy: 100, restPerHour: 0.2, summonAt: 0.8 },
     });
   });
 

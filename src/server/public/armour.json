@@ -467,6 +467,75 @@
       "stability": {}
     }
   },
+  "Fowl Coatmail": {
+    "slot": "Cuirass",
+    "set": "Fowl",
+    "rarity": "Uncommon",
+    "physical": 3,
+    "magick": 3,
+    "stability": 4,
+    "requires": {
+      "Courage": 10
+    },
+    "attunements": {
+      "physical": {
+        "Courage": 3
+      },
+      "magick": {
+        "Spirit": 2
+      },
+      "stability": {
+        "Courage": 1,
+        "Grace": 2
+      }
+    }
+  },
+  "Fowl Cowl": {
+    "slot": "Helm",
+    "set": "Fowl",
+    "rarity": "Uncommon",
+    "physical": 1,
+    "magick": 3,
+    "stability": 2,
+    "requires": {
+      "Courage": 10
+    },
+    "attunements": {
+      "physical": {
+        "Courage": 2
+      },
+      "magick": {
+        "Spirit": 2
+      },
+      "stability": {
+        "Courage": 1,
+        "Grace": 2
+      }
+    }
+  },
+  "Fowl Trousers": {
+    "slot": "Leggings",
+    "set": "Fowl",
+    "rarity": "Uncommon",
+    "physical": 2,
+    "magick": 3,
+    "stability": 3,
+    "requires": {
+      "Courage": 10
+    },
+    "attunements": {
+      "physical": {
+        "Courage": 2
+      },
+      "magick": {
+        "Spirit": 2
+      },
+      "stability": {
+        "Courage": 1,
+        "Grace": 2
+      }
+    }
+  },
   "Garren's Cloven Hosen": {
     "slot": "Leggings",
     "set": "Garren",
@@ -1000,7 +1069,7 @@
       }
     }
   },
-  "Pensive's Cloak": {
+  "Pensive's Mantle": {
     "slot": "Cuirass",
     "set": "Pensive",
     "rarity": "Uncommon",

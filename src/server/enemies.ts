@@ -50,7 +50,7 @@ function byLeaf(leaf: string, d: EnemyData, depth: number): string | null {
 }
 
 function cleaned(leaf: string): string {
-  return wordsOf(leaf).filter((w) => !INTERNAL_WORDS.has(w)).join(" ") || leaf;
+  return wordsOf(leaf).filter((w) => w !== "Avatar" && !INTERNAL_WORDS.has(w)).join(" ") || leaf;
 }
 
 export function enemyName(type: string, d: EnemyData): string {
@@ -59,12 +59,16 @@ export function enemyName(type: string, d: EnemyData): string {
 }
 
 export function agentName(agent: string, d: EnemyData): string | null {
-  const norm = (leaf: string) => wordsOf(leaf.replace(/Agent$/, "Avatar").replace(/subboss/i, "SubBoss")).map((w) => w.toLowerCase());
+  // "Agent" and "Avatar" end a type's name, or sit before SubBoss from 17.5 on.
+  const norm = (leaf: string) =>
+    wordsOf(leaf.replace(/subboss/i, "SubBoss").replace(/GreatSword/g, "Greatsword"))
+      .map((w) => w.toLowerCase())
+      .filter((w) => w !== "agent" && w !== "avatar");
   const words = new Set(norm(agent));
   const subBoss = words.has("sub") && words.has("boss");
   let best: { name: string; n: number } | null = null;
   for (const leaf of Object.keys(d.parents)) {
-    if (!leaf.endsWith("Avatar")) continue;
+    if (!leaf.includes("Avatar")) continue;
     const w = norm(leaf);
     if (!w.length || !w.every((x) => words.has(x)) || (subBoss && !(w.includes("sub") && w.includes("boss")))) continue;
     const name = viaParents(leaf, d);

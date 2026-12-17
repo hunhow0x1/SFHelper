@@ -166,7 +166,6 @@
   "/SF/Upgrades/Skins/Body/GarrenBody": "UNCOMMON",
   "/SF/Upgrades/Skins/Body/InquisitorMeleeBody": "RARE",
   "/SF/Upgrades/Skins/Body/LockSuitArmorBody": "RARE",
-  "/SF/Upgrades/Skins/Body/MendicantDrudgeBody": "RARE",
   "/SF/Upgrades/Skins/Body/MendicantKingBody": "RARE",
   "/SF/Upgrades/Skins/Body/MockeryBody": "RARE",
   "/SF/Upgrades/Skins/Body/MockeryStoneBody": "RARE",
@@ -187,7 +186,6 @@
   "/SF/Upgrades/Skins/Helmets/GarrenHelmet": "UNCOMMON",
   "/SF/Upgrades/Skins/Helmets/InquisitorMeleeClosedHelmet": "RARE",
   "/SF/Upgrades/Skins/Helmets/LockSuitArmorHelmet": "UNCOMMON",
-  "/SF/Upgrades/Skins/Helmets/MendicantDrudgeHelmet": "RARE",
   "/SF/Upgrades/Skins/Helmets/MendicantKingHelmet": "RARE",
   "/SF/Upgrades/Skins/Helmets/MockeryHelmet": "RARE",
   "/SF/Upgrades/Skins/Helmets/MockeryStoneHelmet": "RARE",
@@ -206,7 +204,6 @@
   "/SF/Upgrades/Skins/Legs/GarrenLegs": "UNCOMMON",
   "/SF/Upgrades/Skins/Legs/InquisitorMeleeLegs": "RARE",
   "/SF/Upgrades/Skins/Legs/LockSuitArmorLegs": "RARE",
-  "/SF/Upgrades/Skins/Legs/MendicantDrudgeLegs": "RARE",
   "/SF/Upgrades/Skins/Legs/MendicantKingLegs": "RARE",
   "/SF/Upgrades/Skins/Legs/MockeryLegs": "RARE",
   "/SF/Upgrades/Skins/Legs/MockeryStoneLegs": "RARE",
@@ -259,6 +256,7 @@
   "/SF/Weapons/Melee/TwoHand/MendicantMace/MendicantTwoHandedMaceMeleeWeapon": "UNCOMMON",
   "/SF/Weapons/Melee/TwoHand/MockeryAxe/MockeryAxeMeleeWeapon": "RARE",
   "/SF/Weapons/Melee/TwoHand/SinecureKnightAxe/SinecureKnightTwoHandedAxeMeleeWeapon": "UNCOMMON",
+  "/SF/Weapons/Melee/TwoHand/SinecureKnightGreatSword/SinecureKnightGreatSwordMeleeWeapon": "UNCOMMON",
   "/SF/Weapons/Melee/TwoHand/SinecureKnightMace/SinecureKnightTwoHandedMaceMeleeWeapon": "UNCOMMON",
   "/SF/Weapons/Melee/TwoHand/SinecureSpikedMace/SinecureTwoHandedSpikedMaceMeleeWeapon": "UNCOMMON",
   "/SF/Weapons/Melee/TwoHand/SpherePolearm/SpherePolearmMeleeWeapon": "UNCOMMON",
@@ -267,11 +265,13 @@
   "/SF/Weapons/Ranged/OneHand/OdeCastingDevice/OdeCastingDeviceRangedMeleeWeapon": "UNCOMMON",
   "/SF/Weapons/Ranged/OneHand/OdeStaffCaster/OdeStaffCasterRangedMeleeWeapon": "RARE",
   "/SF/Weapons/Ranged/OneHand/OdeZapStaffCaster/OdeZapStaffCasterRangedMeleeWeapon": "UNCOMMON",
+  "/SF/Weapons/Ranged/OneHand/ThawtideStaff/ThawtideStaffCasterRangedMeleeWeapon": "UNCOMMON",
   "/SF/Weapons/Ranged/OneHand/WazzardStaff/WazzardStaffCasterRangedMeleeWeapon": "UNCOMMON",
   "/SF/Weapons/Ranged/Thrown/SecondaryThrowingKnives/SecondaryThrowingKnivesRangedMeleeWeapon": "UNCOMMON",
   "/SF/Weapons/Ranged/TwoHand/DendritBow/DendritBowRangedMeleeWeapon": "UNCOMMON",
   "/SF/Weapons/Ranged/TwoHand/GrandFatherBow/GrandFatherBowRangedMeleeWeapon": "UNCOMMON",
   "/SF/Weapons/Ranged/TwoHand/OdeBow/OdeBowRangedMeleeWeapon": "UNCOMMON",
-  "/SF/Weapons/Ranged/TwoHand/SinecureBow/SinecureBowRangedMeleeWeapon": "RARE"
+  "/SF/Weapons/Ranged/TwoHand/SinecureBow/SinecureBowRangedMeleeWeapon": "RARE",
+  "/SF/Weapons/Ranged/TwoHand/ThawtideBow/ThawtideBowRangedMeleeWeapon": "UNCOMMON"
  }
 }

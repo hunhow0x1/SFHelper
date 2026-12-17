@@ -9,7 +9,7 @@ import { parseTimers, type GameTimer } from "./timers";
 import { parseLoreScans, type LoreScan } from "./discoveries";
 import { parseUpgradeItems, type UpgradeItems } from "./upgradeItems";
 import { parseCrafting, type CraftingState } from "./recipes";
-import { parsePets, pupRestTimers, type OwnedPet } from "./pets";
+import { parsePets, pupRestTimers, type OwnedPet, type PupLimits } from "./pets";
 import { getNames } from "./names";
 import { parseLoot, type LootSnapshot } from "./sessions";
 import { appFile } from "./paths";
@@ -88,7 +88,7 @@ export async function getInventory(): Promise<InventoryView | null> {
       const raw = JSON.parse(await readFile(path, "utf8"));
       const snap = snapshotFromExport(raw, new Date().toISOString());
       const pets = parsePets(raw);
-      const petText = (await getNames()).pets as { names?: Record<string, string>; limits?: { energy?: number } } | null;
+      const petText = (await getNames()).pets as { names?: Record<string, string>; limits?: PupLimits | null } | null;
       const view: InventoryView = {
         currencies: snap.currencies,
         items: snap.items.map((i) => ({ key: i.key, displayName: i.displayName, count: i.count })),
@@ -111,7 +111,7 @@ export async function getInventory(): Promise<InventoryView | null> {
         acquisition: parseAcquisitionContext(raw),
         holdings: parseHoldings(raw),
         loot: parseLoot(raw),
-        timers: [...parseTimers(raw), ...pupRestTimers(pets, petText?.names, petText?.limits?.energy)].sort((a, b) => a.expiry - b.expiry),
+        timers: [...parseTimers(raw), ...pupRestTimers(pets, petText?.names, petText?.limits)].sort((a, b) => a.expiry - b.expiry),
         loreScans: parseLoreScans(raw),
         source: path,
         updatedAt: new Date(mtimeMs).toISOString(),
