@@ -19,6 +19,7 @@ import { craftTimers, newlyReady, readyRecipes, recipeTimes, recipeVerb } from "
 import type { CraftDef, RecipeDef } from "../src/gamedata/builders";
 import { noteDataRefreshed, setImportStatus } from "../src/server/importStatus";
 import { startUpdater } from "./updater";
+import { handleLoadoutImages } from "./loadoutImage";
 import { apiPausedUntil, liftPauseAfterLogin, noteApiAccepted, noteApiRefused, pausedMessage, restoreApiBackoff } from "../src/server/apiBackoff";
 import { AVAKOT_VENDOR, getAvakot, nextAvakotCheck, noteAvakotAttempt, parseVendorInfo, recordAvakot, stockReset, type AvakotCheck, type AvakotOffer, type AvakotStock } from "../src/server/avakot";
 import { fetchVendorInfo } from "../helper/fetchVendor";
@@ -570,7 +571,7 @@ function createMainWindow(url: string, theme: Settings["theme"]): void {
     icon: ICON_PATH,
     titleBarStyle: "hidden",
     titleBarOverlay: titleBarOf(theme),
-    webPreferences: { contextIsolation: true },
+    webPreferences: { contextIsolation: true, preload: join(HERE, "app-preload.cjs") },
   });
   void mainWindow.loadURL(url);
   watchZoom(mainWindow.webContents);
@@ -595,6 +596,7 @@ async function proceed(): Promise<void> {
 
   onMoonsteelAcquired((p) => void notifyMoonsteel(p));
   server = await startServer(APP_PORT).catch(() => startServer(0));
+  handleLoadoutImages({ pageUrl: () => (server ? `${server.url}/loadout-image.html` : null), owner: () => mainWindow, log });
   createMainWindow(server.url, (await getSettings()).theme);
   started = true;
   onSettingsChange((s) => applyTheme(s.theme));

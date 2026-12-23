@@ -27,19 +27,21 @@ await build({
   logLevel: "info",
 });
 
-await build({
-  entryPoints: ["electron/preload.ts"],
-  outfile: `${OUT}/preload.cjs`,
-  bundle: true,
-  platform: "node",
-  format: "cjs",
-  target: "node20",
-  external,
-  logLevel: "info",
-});
+for (const name of ["preload", "app-preload"]) {
+  await build({
+    entryPoints: [`electron/${name}.ts`],
+    outfile: `${OUT}/${name}.cjs`,
+    bundle: true,
+    platform: "node",
+    format: "cjs",
+    target: "node20",
+    external,
+    logLevel: "info",
+  });
+}
 
 await cp("electron/consent.html", `${OUT}/consent.html`);
 await cp("node_modules/@bokuweb/zstd-wasm/dist/common/zstd.wasm", `${OUT}/zstd.wasm`);
 await cp("src/server/public", `${OUT}/public`, { recursive: true });
 
-console.log("Built dist/electron (main.js, preload.cjs, consent.html, zstd.wasm, public/).");
+console.log("Built dist/electron (main.js, preload.cjs, app-preload.cjs, consent.html, zstd.wasm, public/).");

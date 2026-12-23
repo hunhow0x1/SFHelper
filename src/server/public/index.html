@@ -829,6 +829,14 @@
       .lo-stats > * + * { margin-top: 20px; }
       .lo-top-pact .pactarts:first-child, .lo-top-pact .gear-head + .pactarts { margin-top: 0; }
       @media (max-width: 1100px) { .lo-top { grid-template-columns: 1fr; } }
+      /* A loadout saved as an image: drawn alone on a blank page (loadout-image.html),
+         opened, without its buttons, and with names in full. */
+      body.loshot { min-height: 0; width: max-content; background-attachment: scroll; }
+      .lo-shot { width: 1496px; padding: 28px; }
+      .lo-shot .lo-head { grid-template-columns: minmax(170px, 1.05fr) minmax(0, 0.8fr) repeat(4, minmax(0, 1fr)); cursor: default; }
+      .lo-shot .lo-slot .v, .lo-shot .lo-slot .j { white-space: normal; }
+      .lo-actions:has([data-shot]) { flex-direction: column; gap: 6px; width: 112px; }
+      .lo-actions button.mini:disabled { opacity: 0.6; cursor: default; }
       .atable th:first-child, .atable td:first-child { text-align: left; }
       .atable .aslot { display: block; color: var(--faint); font: 600 10.5px/1.3 var(--body); letter-spacing: 0.12em; text-transform: uppercase; }
       .atable .aname { color: var(--text); font-weight: 500; }
@@ -969,6 +977,11 @@
       .settoggle .settext b { font: 500 15.5px/1.2 var(--body); color: var(--text); }
       .settoggle .settext small { font-size: 13px; line-height: 1.4; color: var(--faint); }
       @media (max-width: 1100px) { #panel-settings > .cols.acctrow { grid-template-columns: 1fr; } }
+      .setimg { margin-bottom: 14px; }
+      .setimg:last-child { margin-bottom: 0; }
+      .setimg.setdir { align-items: baseline; }
+      .setfolder { display: grid; gap: 10px; min-width: 0; }
+      .setpath { font-size: 14px; color: var(--text); overflow-wrap: anywhere; }
       .support { margin: -6px 0 0; text-align: center; color: var(--muted); font-size: 14px; }
       .support a { color: var(--accent); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
       .support a:hover { color: var(--accent-hi); border-bottom-color: var(--accent-hi); }
@@ -1437,6 +1450,21 @@
                 <span class="settext"><b>Hide Founder's items</b><small>Leaves the weapons and Pacts from the Founder packs out of the Mastery and Stats tabs</small></span>
               </label>
               <div class="tfilters setclock" id="clockChips"></div>
+            </section>
+            <section id="imageSection" hidden>
+              <h2>Loadout images</h2>
+              <div class="daily">Save image on a loadout saves it, opened up with all its details, as a picture you can share.</div>
+              <div class="tfilters setimg" id="imageFormatChips"></div>
+              <div class="tfilters setimg setdir">
+                <span class="fl">Folder</span>
+                <div class="setfolder">
+                  <span class="setpath" id="imageFolder"></span>
+                  <div class="wfilter">
+                    <button class="mini" id="imageFolderPick">Choose folder</button>
+                    <button class="mini" id="imageFolderReset" hidden>Use default</button>
+                  </div>
+                </div>
+              </div>
             </section>
           </div>
 
@@ -4225,6 +4253,7 @@
         HIDE_FOUNDERS = s.hideFounders === true;
         $("hideFounders").checked = HIDE_FOUNDERS;
         if (s.clock === null || s.clock === "12h" || s.clock === "24h") setClock(s.clock, false);
+        if (s.imageFormat === "png" || s.imageFormat === "jpeg") setImageFormat(s.imageFormat, false);
         renderMastery();
         renderCombat();
         renderPlans();
@@ -4253,6 +4282,30 @@
         const b = e.target.closest("[data-clock]");
         if (b) setClock(b.dataset.clock);
       });
+      // Loadout images (desktop app only): the file format and the folder they go to.
+      let IMAGE_FORMAT = "png";
+      const IMAGE_FORMATS = [["png", "PNG", "Sharpest text and icons"], ["jpeg", "JPEG", "Smaller files, slightly softer text"]];
+      function setImageFormat(f, save = true) {
+        IMAGE_FORMAT = f;
+        $("imageFormatChips").innerHTML = `<span class="fl">Format</span><div class="wfilter">${IMAGE_FORMATS.map(([v, label, tip]) => `<button class="fchip${f === v ? " active" : ""}" data-format="${v}" title="${tip}">${label}</button>`).join("")}</div>`;
+        if (save) fetch("/api/settings", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ imageFormat: f }) }).catch(() => {});
+      }
+      function showImageFolder(f) {
+        if (!f) return;
+        $("imageFolder").textContent = f.folder;
+        $("imageFolderReset").hidden = !f.custom;
+      }
+      if (window.sfhelperApp) {
+        $("imageSection").hidden = false;
+        setImageFormat(IMAGE_FORMAT, false);
+        window.sfhelperApp.imageFolder().then(showImageFolder).catch(() => {});
+        $("imageFormatChips").addEventListener("click", (e) => {
+          const b = e.target.closest("[data-format]");
+          if (b) setImageFormat(b.dataset.format);
+        });
+        $("imageFolderPick").addEventListener("click", () => window.sfhelperApp.chooseImageFolder().then(showImageFolder).catch(() => {}));
+        $("imageFolderReset").addEventListener("click", () => window.sfhelperApp.resetImageFolder().then(showImageFolder).catch(() => {}));
+      }
       bindSettingToggle($("hideFounders"), "hideFounders", () => {
         HIDE_FOUNDERS = $("hideFounders").checked;
         renderMastery();
@@ -4263,37 +4316,73 @@
       let LAST_BUILDS = [];
       let IMPORTED_BUILDS = [];
       try { IMPORTED_BUILDS = JSON.parse(localStorage.getItem("sfhelper.builds") || "[]"); } catch {}
+      if (!Array.isArray(IMPORTED_BUILDS)) IMPORTED_BUILDS = [];
 
+      // Loadout codes come from other players, so every loadout is checked against
+      // the shapes the game's own loadouts have before any of it reaches the page:
+      // item types and Temper tags are game paths, Virtue, grip and Joinery words are
+      // the game's own, and numbers are numbers. Anything else is dropped. The name
+      // is the only free text, and it's escaped wherever it's shown.
+      const GAME_PATH = /^[\w/.-]{1,200}$/;
+      const LOADOUT_VIRTUES = ["Courage", "Spirit", "Grace"];
+      const gamePath = (v) => (typeof v === "string" && GAME_PATH.test(v) ? v : null);
+      const gamePaths = (v) => (Array.isArray(v) ? v.map(gamePath).filter(Boolean) : []);
+      const oneOf = (v, list) => (list.includes(v) ? v : null);
+      const smallInt = (v, max) => (Number.isInteger(v) && v >= 0 && v <= max ? v : null);
+      const finite = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+      const wordOf = (v, re) => (typeof v === "string" && re.test(v) ? v : null);
+      function normTotem(t) {
+        if (typeof t === "string") return { type: gamePath(t), rank: null, slot: null, virtue: null, grip: null };
+        if (!t || typeof t !== "object") return null;
+        return {
+          type: gamePath(t.type), rank: smallInt(t.rank, 10), slot: smallInt(t.slot, 4),
+          virtue: oneOf(t.virtue, LOADOUT_VIRTUES), grip: wordOf(t.grip, /^[A-Za-z ]{1,30}$/),
+        };
+      }
+      function normJoinery(j) {
+        if (!j || typeof j !== "object") return null;
+        const name = oneOf(j.name, ["Verite", "Quicksilver", "Feybalt", "Gildaur"]);
+        const code = wordOf(j.code, /^\w{1,60}$/) || "";
+        if (!name && !code) return null;
+        return {
+          name, virtue: oneOf(j.virtue, LOADOUT_VIRTUES), code,
+          tier: oneOf(j.tier, ["Blessed", "Twice Blessed", "Thrice Blessed"]),
+          pips: smallInt(j.pips, 3),
+        };
+      }
       function normSlot(x) {
         const empty = { type: null, runes: [], runeLevels: [], totems: [], joinery: null, craftwork: null, tempers: [] };
         if (x == null) return empty;
-        if (typeof x === "string") return { ...empty, type: x };
+        if (typeof x === "string") return { ...empty, type: gamePath(x) };
+        if (typeof x !== "object") return empty;
+        // Rune levels pair with runes by position, so a dropped rune takes its level along.
+        const levels = Array.isArray(x.runeLevels) ? x.runeLevels : null;
+        const runes = (Array.isArray(x.runes) ? x.runes : []).map((r, i) => [gamePath(r), levels ? finite(levels[i]) : null]).filter(([r]) => r);
+        const arts = x.arts && typeof x.arts === "object" && !Array.isArray(x.arts)
+          ? Object.fromEntries(Object.entries(x.arts).filter(([k, v]) => GAME_PATH.test(k) && finite(v) !== null))
+          : null;
+        const artTree = wordOf(x.artTree, /^\w{1,80}$/);
         return {
-          type: x.type ?? null,
-          runes: Array.isArray(x.runes) ? x.runes : [],
-          runeLevels: Array.isArray(x.runeLevels) ? x.runeLevels.map((n) => (typeof n === "number" ? n : null)) : [],
-          totems: (Array.isArray(x.totems) ? x.totems : []).map((t) =>
-            typeof t === "string"
-              ? { type: t, rank: null, slot: null, virtue: null, grip: null }
-              : { type: t.type, rank: t.rank ?? null, slot: t.slot ?? null, virtue: t.virtue ?? null, grip: typeof t.grip === "string" ? t.grip : null },
-          ),
-          joinery: x.joinery && typeof x.joinery === "object"
-            ? { name: x.joinery.name ?? null, virtue: x.joinery.virtue ?? null, code: x.joinery.code ?? "", tier: x.joinery.tier ?? null, pips: x.joinery.pips ?? null }
-            : null,
-          craftwork: x.craftwork ?? null,
-          tempers: Array.isArray(x.tempers) ? x.tempers : [],
-          arts: x.arts && typeof x.arts === "object" ? x.arts : null,
-          ...(typeof x.artTree === "string" ? { artTree: x.artTree } : {}),
+          type: gamePath(x.type),
+          runes: runes.map(([r]) => r),
+          runeLevels: levels ? runes.map(([, n]) => n) : [],
+          totems: (Array.isArray(x.totems) ? x.totems : []).map(normTotem).filter((t) => t && t.type),
+          joinery: normJoinery(x.joinery),
+          craftwork: wordOf(x.craftwork, /^\w{1,40}$/),
+          tempers: gamePaths(x.tempers),
+          arts,
+          ...(artTree ? { artTree } : {}),
         };
       }
       function normBuild(b) {
-        const vp = (v) => (v && typeof v === "object" ? { Courage: +v.Courage || 0, Spirit: +v.Spirit || 0, Grace: +v.Grace || 0 } : null);
+        if (!b || typeof b !== "object") b = {};
+        const vp = (v) => (v && typeof v === "object" ? { Courage: finite(+v.Courage) || 0, Spirit: finite(+v.Spirit) || 0, Grace: finite(+v.Grace) || 0 } : null);
         return {
-          name: b.name, favorite: b.favorite === true,
+          name: typeof b.name === "string" ? b.name : "Loadout", favorite: b.favorite === true,
           virtues: vp(b.virtues),
-          talisman: typeof b.talisman === "string" ? b.talisman : null,
+          talisman: gamePath(b.talisman),
           armour: b.armour && typeof b.armour === "object"
-            ? Object.fromEntries(["helm", "cuirass", "leggings"].map((k) => [k, typeof b.armour[k] === "string" ? b.armour[k] : null]))
+            ? Object.fromEntries(["helm", "cuirass", "leggings"].map((k) => [k, gamePath(b.armour[k])]))
             : null,
           fables: vp(b.fables),
           soul: normSlot(b.soul), ranged: normSlot(b.ranged), melee: normSlot(b.melee),
@@ -4620,6 +4709,7 @@
         };
         const payload = encodeURIComponent(JSON.stringify({ name: b.name, virtues: b.virtues, talisman: b.talisman, armour: b.armour, fables: b.fables, soul: b.soul, ranged: b.ranged, melee: b.melee }));
         const rm = imported ? `<button class="mini" data-remove="${encodeURIComponent(b.name)}">Remove</button>` : "";
+        const shot = window.sfhelperApp ? `<button class="mini" data-shot="${key}" data-name="${encodeURIComponent(b.name)}" title="${SHOT_TITLE}">Save image</button>` : "";
         const badge = imported ? '<span class="tag">imported</span>' : "";
         const star = b.favorite ? '<span class="fav">★</span>' : "";
         const pact = slotDetail("Pact", b.soul);
@@ -4635,9 +4725,9 @@
           : '<span class="muted">No gear in this loadout.</span>';
         return `<article class="lo" id="lo-${key}">
           <div class="lo-head" data-toggle="${key}">
-            <div class="lo-title"><span class="chev"></span>${star}<span class="lo-name"><span>${b.name}${badge ? ` ${badge}` : ""}</span>${virtueLine(b)}</span></div>
+            <div class="lo-title"><span class="chev"></span>${star}<span class="lo-name"><span>${escHtml(b.name)}${badge ? ` ${badge}` : ""}</span>${virtueLine(b)}</span></div>
             ${slotCell("Pact", b.soul)}${slotCell("Primary Weapon", b.melee)}${slotCell("Sidearm", b.ranged)}${armourCell(b)}${talismanCell(b)}
-            <div class="lo-actions"><button class="mini" data-export="${payload}">Export</button>${rm}</div>
+            <div class="lo-actions"><button class="mini" data-export="${payload}">Export</button>${shot}${rm}</div>
           </div>
           <div class="lo-body" id="det-${key}">${detail}</div>
         </article>`;
@@ -4674,10 +4764,68 @@
         const bytes = await pipeBytes(fromB64url(body), new DecompressionStream("deflate-raw"));
         return JSON.parse(new TextDecoder().decode(bytes));
       }
+      const SHOT_TITLE = "Save this loadout, opened up with all its details, as an image. Format and folder are in Settings.";
+      // The loadout card opened and without its buttons, with the page's styles
+      // and theme, for the desktop app to draw and save as an image.
+      function loadoutShot(key) {
+        const card = document.getElementById("lo-" + key);
+        if (!card) return null;
+        const clone = card.cloneNode(true);
+        clone.classList.add("open");
+        clone.querySelector(".lo-body")?.classList.add("open");
+        clone.querySelectorAll(".lo-actions, .chev, .lo-name .tag").forEach((el) => el.remove());
+        for (const el of [clone, ...clone.querySelectorAll("[id]")]) el.removeAttribute("id");
+        const root = document.documentElement;
+        return {
+          css: [...document.querySelectorAll("style")].map((s) => s.textContent).join("\n"),
+          rootStyle: root.getAttribute("style") || "",
+          rootClass: [...root.classList].filter((c) => c !== "wco").join(" "),
+          html: `<div class="lo-shot">${clone.outerHTML}</div>`,
+        };
+      }
+      async function saveLoadoutImage(btn) {
+        const shot = loadoutShot(btn.dataset.shot);
+        if (!shot || btn.disabled) return;
+        btn.disabled = true;
+        btn.textContent = "Saving…";
+        const res = await window.sfhelperApp
+          .saveLoadoutImage({ name: decodeURIComponent(btn.dataset.name), ...shot })
+          .catch((err) => ({ error: err.message }));
+        btn.disabled = false;
+        if (res && res.path) {
+          btn.textContent = "Saved";
+          let show = btn.parentElement.querySelector("[data-show]");
+          if (!show) {
+            show = document.createElement("button");
+            show.className = "mini";
+            show.textContent = "Show in folder";
+            btn.after(show);
+          }
+          show.dataset.show = res.path;
+          show.title = `Saved as ${res.path}`;
+        } else {
+          btn.textContent = "Couldn't save";
+          btn.title = `Couldn't save the image${res && res.error ? `: ${res.error}` : "."}`;
+        }
+        setTimeout(() => {
+          btn.textContent = "Save image";
+          btn.title = SHOT_TITLE;
+        }, res && res.path ? 2000 : 4000);
+      }
       function saveImported() {
         try { localStorage.setItem("sfhelper.builds", JSON.stringify(IMPORTED_BUILDS)); } catch {}
       }
       $("loadouts").addEventListener("click", (e) => {
+        const shotBtn = e.target.closest("[data-shot]");
+        if (shotBtn) {
+          void saveLoadoutImage(shotBtn);
+          return;
+        }
+        const shown = e.target.closest("[data-show]");
+        if (shown) {
+          void window.sfhelperApp?.showImage(shown.dataset.show);
+          return;
+        }
         const ex = e.target.closest("[data-export]");
         if (ex) {
           encodeBuild(JSON.parse(decodeURIComponent(ex.dataset.export)))

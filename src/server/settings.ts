@@ -3,6 +3,7 @@
 // whole file.
 
 import { readFile } from "node:fs/promises";
+import { isAbsolute } from "node:path";
 import { appFile } from "./paths";
 import { writeFileAtomic } from "./files";
 
@@ -23,7 +24,16 @@ export interface Settings {
   theme: Theme | null;
   // 12- or 24-hour clock; null follows the system's own format.
   clock: Clock;
+  // Saved loadout images: the file format, and the folder (null = the app's
+  // default, a SFHelper folder in the user's Pictures).
+  imageFormat: ImageFormat;
+  imageFolder: string | null;
 }
+
+export type ImageFormat = "png" | "jpeg";
+const imageFormatOf = (v: unknown): ImageFormat | undefined => (v === "png" || v === "jpeg" ? v : undefined);
+const folderOf = (v: unknown): string | null | undefined =>
+  v === null ? null : typeof v === "string" && v.length <= 1024 && !v.includes("\0") && isAbsolute(v) ? v : undefined;
 
 export type Clock = "12h" | "24h" | null;
 const clockOf = (v: unknown): Clock | undefined => (v === "12h" || v === "24h" || v === null ? v : undefined);
@@ -79,6 +89,8 @@ const DEFAULTS: Settings = {
   temperPlanAutoRemove: false,
   clock: null,
   theme: null,
+  imageFormat: "png",
+  imageFolder: null,
 };
 
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -167,6 +179,8 @@ export async function getSettings(): Promise<Settings> {
       temperPlanAutoRemove: typeof s.temperPlanAutoRemove === "boolean" ? s.temperPlanAutoRemove : DEFAULTS.temperPlanAutoRemove,
       theme: theme(s.theme),
       clock: (clockPref = clockOf(s.clock) ?? null),
+      imageFormat: imageFormatOf(s.imageFormat) ?? DEFAULTS.imageFormat,
+      imageFolder: folderOf(s.imageFolder) ?? null,
     };
   } catch {
     return { ...DEFAULTS, avakotWatch: [], timerWatch: [], recipeWatch: [], temperPlans: {} };
@@ -175,7 +189,9 @@ export async function getSettings(): Promise<Settings> {
 
 let queue: Promise<unknown> = Promise.resolve();
 
-export function updateSettings(patch: Record<string, unknown>): Promise<Settings> {
+// The image folder comes only from the app's own folder picker (fromApp); the
+// page can put it back to the default.
+export function updateSettings(patch: Record<string, unknown>, fromApp = false): Promise<Settings> {
   const run = queue.then(async () => {
     const s = await getSettings();
     if (typeof patch.moonsteelNotify === "boolean") s.moonsteelNotify = patch.moonsteelNotify;
@@ -197,6 +213,10 @@ export function updateSettings(patch: Record<string, unknown>): Promise<Settings
     if (plans) s.temperPlans = plans;
     const clock = clockOf(patch.clock);
     if (clock !== undefined) s.clock = clockPref = clock;
+    const format = imageFormatOf(patch.imageFormat);
+    if (format) s.imageFormat = format;
+    const folder = folderOf(patch.imageFolder);
+    if (folder === null || (folder && fromApp)) s.imageFolder = folder;
     if (patch.theme === null) s.theme = null;
     else if (patch.theme !== undefined) s.theme = theme(patch.theme) ?? s.theme;
     await writeFileAtomic(settingsPath(), `${JSON.stringify(s, null, 2)}\n`);
