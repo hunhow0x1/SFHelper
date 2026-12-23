@@ -223,13 +223,14 @@ describe("building SFHelper's data from the game", () => {
     expect(enemies.names.mockerystonewomanavatar).toBeUndefined();
   });
 
-  it("names 17.5's Sinecure bosses, whose types put SubBoss after Avatar", () => {
+  it("names 17.5's Sinecure bosses, whose types put SubBoss after Avatar, and the bow-wielding Undercover Gruulseeker", () => {
     const base = "/SF/Types/Enemies/Sinecure";
     const tree = new Map<string, string | null>([
       [`${base}/SinecureKnightGreatswordAvatar`, `${base}/SinecureKnightAvatarBase`],
       [`${base}/SinecureKnightGreatswordAvatarSubBossProc`, `${base}/SinecureKnightGreatswordAvatar`],
       [`${base}/SinecureKnightGreatswordAvatarOfficer`, `${base}/SinecureKnightGreatswordAvatar`],
       [`${base}/SinecureHunterBowAvatarSubBossSiege`, `${base}/SinecureHunterBowAvatar`],
+      [`${base}/SinecureHunterBowAvatarDisguised`, "/SF/Types/Enemies/GruntAvatarBase"],
       ["/SF/Types/Enemies/Melee/FaiderFowlSubBossAvatar", `${base}/SinecureKnightGreatswordAvatar`],
     ]);
     const enemies = buildEnemies(
@@ -238,6 +239,7 @@ describe("building SFHelper's data from the game", () => {
         "/SF/Language/Codex/SinecureKnightGreatSwordSubBossProcAvatarName": "Sinecure-errant Vella",
         "/SF/Language/Codex/SinecureKnightGreatSwordAvatarOfficerName": "Sinecure Officer",
         "/SF/Language/Codex/RangedHunterSubBossSiegeAvatarName": "Banneret Anara",
+        "/SF/Language/Codex/RangedHunterDisguisedAvatarName": "Undercover Gruulseeker",
         "/SF/Language/Characters/FaiderFowl": "Faider Fowl",
       },
       tree,
@@ -248,7 +250,9 @@ describe("building SFHelper's data from the game", () => {
       sinecureknightgreatswordavatarofficer: "Sinecure Officer",
       sinecurehunterbowavatarsubbosssiege: "Banneret Anara",
       faiderfowlsubbossavatar: "Faider Fowl",
+      sinecurehunterbowavatardisguised: "Undercover Gruulseeker",
     });
+    expect(agentName("SinecureHunterBowAgentDisguised", enemies)).toBe("Undercover Gruulseeker");
     expect(agentName("SinecureKnightGreatswordAgentSubBossProc", enemies)).toBe("Sinecure-errant Vella");
     expect(agentName("SinecureHunterBowAgentSubBossSiege", enemies)).toBe("Banneret Anara");
     expect(agentName("FaiderFowlSubBossAgent", enemies)).toBe("Faider Fowl");

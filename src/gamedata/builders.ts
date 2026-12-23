@@ -274,6 +274,7 @@ const ENEMY_RECORD_NAMES: Record<string, string> = {
   SinecureHunterBowAvatarElite: "RangedHunterEliteAvatarName",
   SinecureHunterBowAvatarSubBossProc: "RangedHunterSubbossAvatarName",
   SinecureHunterBowAvatarSubBossSiege: "RangedHunterSubBossSiegeAvatarName",
+  SinecureHunterBowAvatarDisguised: "RangedHunterDisguisedAvatarName",
   SinecureHunterLocksuitAvatar: "MeleeHunterLocksuitAvatarName",
   FaiderFowlSubBossAvatar: "/SF/Language/Characters/FaiderFowl",
 };
