@@ -66,11 +66,16 @@ class WindowsBackend implements MemBackend {
 
   async read(address: number, length: number): Promise<Buffer> {
     const buf = Buffer.alloc(length);
+    const n = await this.readInto(buf, address, length);
+    return n > 0 && n < length ? buf.subarray(0, n) : buf;
+  }
+
+  async readInto(buf: Buffer, address: number, length: number): Promise<number> {
     const read = [0];
     const ok = this.k32.ReadProcessMemory(this.handle, address, buf, length, read);
     const n = Number(read[0] ?? 0);
     if (!ok && n === 0) throw new Error(`ReadProcessMemory failed at 0x${address.toString(16)}`);
-    return n > 0 && n < length ? buf.subarray(0, n) : buf;
+    return n;
   }
 
   async close(): Promise<void> {
@@ -105,6 +110,64 @@ function enumerateRegions(k32: K32, handle: unknown): MemoryRegion[] {
     addr = base + size;
   }
   return regions;
+}
+
+const TH32CS_SNAPPROCESS = 0x2;
+const INVALID_HANDLE = -1;
+
+interface Toolhelp {
+  snapshot: () => number;
+  first: (h: number, entry: Record<string, unknown>) => boolean;
+  next: (h: number, entry: Record<string, unknown>) => boolean;
+  close: (h: number) => boolean;
+  entrySize: number;
+}
+
+let toolhelp: Toolhelp | null = null;
+
+function loadToolhelp(): Toolhelp {
+  if (toolhelp) return toolhelp;
+  const koffi = nodeRequire("koffi") as typeof import("koffi");
+  const k32 = koffi.load("kernel32.dll");
+  const ENTRY = koffi.struct("PROCESSENTRY32W", {
+    dwSize: "uint32",
+    cntUsage: "uint32",
+    th32ProcessID: "uint32",
+    th32DefaultHeapID: "uintptr_t",
+    th32ModuleID: "uint32",
+    cntThreads: "uint32",
+    th32ParentProcessID: "uint32",
+    pcPriClassBase: "int32",
+    dwFlags: "uint32",
+    szExeFile: koffi.array("char16_t", 260, "String"),
+  });
+  const create = k32.func("intptr_t CreateToolhelp32Snapshot(uint32, uint32)") as (flags: number, pid: number) => number;
+  toolhelp = {
+    snapshot: () => create(TH32CS_SNAPPROCESS, 0),
+    first: k32.func("bool Process32FirstW(intptr_t, _Inout_ PROCESSENTRY32W *)") as Toolhelp["first"],
+    next: k32.func("bool Process32NextW(intptr_t, _Inout_ PROCESSENTRY32W *)") as Toolhelp["next"],
+    close: k32.func("bool CloseHandle(intptr_t)") as Toolhelp["close"],
+    entrySize: koffi.sizeof(ENTRY),
+  };
+  return toolhelp;
+}
+
+// Running processes from one Toolhelp snapshot, without starting another program.
+export function windowsProcesses(): { pid: number; exe: string }[] {
+  const th = loadToolhelp();
+  const h = Number(th.snapshot());
+  if (h === INVALID_HANDLE || h === 0) throw new Error("CreateToolhelp32Snapshot failed");
+  try {
+    const out: { pid: number; exe: string }[] = [];
+    const entry: Record<string, unknown> = { dwSize: th.entrySize };
+    for (let ok = th.first(h, entry); ok; ok = th.next(h, entry)) {
+      out.push({ pid: Number(entry.th32ProcessID), exe: String(entry.szExeFile ?? "") });
+      entry.dwSize = th.entrySize;
+    }
+    return out;
+  } finally {
+    th.close(h);
+  }
 }
 
 export async function openWindows(pid: number): Promise<MemBackend> {

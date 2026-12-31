@@ -65,6 +65,8 @@ export class ReadOnlyMemory {
     const regions = opts.allRegions ? this.regions : this.scanRegions();
     const total = regions.reduce((n, r) => n + (r.end - r.start), 0);
     const CHUNK = 1 << 20;
+    // One buffer for the whole scan; hits copy what they keep out of it.
+    const scratch = this.backend.readInto ? Buffer.allocUnsafe(CHUNK + overlap) : null;
     let scanned = 0;
     for (const region of regions) {
       for (let addr = region.start; addr < region.end; addr += CHUNK) {
@@ -72,7 +74,7 @@ export class ReadOnlyMemory {
         const readLen = Math.min(size + overlap, region.end - addr);
         let buf: Buffer;
         try {
-          buf = await this.read(addr, readLen);
+          buf = scratch ? scratch.subarray(0, await this.backend.readInto!(scratch, addr, readLen)) : await this.read(addr, readLen);
         } catch {
           break;
         }

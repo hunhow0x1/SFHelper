@@ -32,6 +32,10 @@ class LinuxBackend implements MemBackend {
     return buf;
   }
 
+  async readInto(buf: Buffer, address: number, length: number): Promise<number> {
+    return (await this.handle.read(buf, 0, length, address)).bytesRead;
+  }
+
   async close(): Promise<void> {
     await this.handle.close();
   }

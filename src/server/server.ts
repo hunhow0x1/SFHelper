@@ -122,7 +122,11 @@ function withInventoryStanding(progression: ProgressionEntry[], standing: Standi
 }
 
 async function loadProfile(accountId: string): Promise<ProfileResult> {
-  const cached = cache.get(accountId) ?? (await loadSavedProfile(accountId));
+  let cached = cache.get(accountId);
+  if (!cached) {
+    const saved = await loadSavedProfile(accountId);
+    if (saved) cache.set(accountId, (cached = saved));
+  }
   if (cached && Date.now() - cached.at < MIN_FETCH_INTERVAL_MS) return { snapshot: cached.snapshot, error: cached.error, waiting: false };
   // Only asked while a character is loaded (the log decides; without one, the game running).
   if (!(await soulframeOpen()) || (await gameInWorld().catch(() => null)) === false) {

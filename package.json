@@ -25,19 +25,19 @@
     "release:win": "npm run build:app && electron-builder --win nsis --publish always"
   },
   "dependencies": {
-    "electron-updater": "^6.3.9",
+    "electron-updater": "^6.8.11",
     "koffi": "^2.9.0"
   },
   "devDependencies": {
-    "@bokuweb/zstd-wasm": "^0.0.27",
+    "@bokuweb/zstd-wasm": "^0.0.28",
     "@types/node": "^26.2.0",
-    "electron": "^45.5.0",
-    "electron-builder": "^25.1.8",
-    "esbuild": "^0.24.0",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.1",
+    "esbuild": "^0.28.2",
     "ooz-wasm": "^2.0.0",
     "tsx": "^4.19.2",
     "typescript": "^5.9.3",
-    "vitest": "^3.2.4"
+    "vitest": "^5.1.2"
   },
   "build": {
     "appId": "com.hunhow0x1.sfhelper",

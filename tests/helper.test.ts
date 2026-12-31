@@ -78,6 +78,35 @@ describe("memory scan (Windows-like reads)", () => {
     expect(none).toEqual([]);
     expect(reads).toBe(1 + 1 + 3);
   });
+
+  it("reads every chunk into one buffer without finding bytes left from an earlier chunk", async () => {
+    const big = Buffer.alloc(1 << 20, 0x2e);
+    big.write("accountId=0123456789abcdef01234567", 900_000, "latin1");
+    const regions = [
+      { start: 0x10000, end: 0x10000 + big.length, perms: "rw-p", path: null, data: big },
+      { start: 0x200000, end: 0x200000 + (1 << 20), perms: "rw-p", path: null, data: Buffer.alloc(1 << 20, 0x2e) },
+    ];
+    const used = new Set<Buffer>();
+    const backend = {
+      pid: 1,
+      regions,
+      async read(): Promise<Buffer> {
+        throw new Error("read() isn't used when readInto() exists");
+      },
+      async readInto(buf: Buffer, addr: number, len: number) {
+        used.add(buf);
+        const r = regions.find((x) => addr >= x.start && addr < x.end)!;
+        const n = r === regions[1] ? 100 : len;
+        r.data.copy(buf, 0, addr - r.start, addr - r.start + n);
+        return n;
+      },
+      async close() {},
+    };
+    const mem = Object.assign(Object.create(ReadOnlyMemory.prototype), { backend }) as ReadOnlyMemory;
+    const hits = await mem.scan(Buffer.from("accountId=", "latin1"), { trailingBytes: 24 });
+    expect(hits.map((h) => [h.address, h.trailing.toString("latin1")])).toEqual([[0x10000 + 900_000, "0123456789abcdef01234567"]]);
+    expect(used.size).toBe(1);
+  });
 });
 
 describe("refusals stop requests", () => {
